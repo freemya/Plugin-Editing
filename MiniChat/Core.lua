@@ -349,6 +349,14 @@ end
 -- 复制窗口:一个能选中文字的大输入框。复制聊天和复制网址都用它
 ------------------------------------------------------------------------
 local copyWin
+local function CopySetColor(texture, r, g, b, a)
+  if texture.SetColorTexture then
+    texture:SetColorTexture(r, g, b, a)
+  else
+    texture:SetTexture(r, g, b, a)
+  end
+end
+
 local function ShowCopy(text, title)
   if not copyWin then
     local f = CreateFrame("Frame", "MiniChatCopy", UIParent)
@@ -365,11 +373,11 @@ local function ShowCopy(text, title)
     f:SetScript("OnDragStop", f.StopMovingOrSizing)
     local edge = f:CreateTexture(nil, "BACKGROUND")
     edge:SetAllPoints()
-    edge:SetColorTexture(0, 0, 0, 1)
+    CopySetColor(edge, 0, 0, 0, 1)
     local fill = f:CreateTexture(nil, "BORDER")
     fill:SetPoint("TOPLEFT", 1, -1)
     fill:SetPoint("BOTTOMRIGHT", -1, 1)
-    fill:SetColorTexture(0.06, 0.06, 0.07, 0.97)
+    CopySetColor(fill, 0.06, 0.06, 0.07, 0.97)
     f.title = f:CreateFontString(nil, "OVERLAY")
     f.title:SetFont(STANDARD_TEXT_FONT, 13, "")
     f.title:SetPoint("TOPLEFT", 12, -10)
@@ -384,13 +392,13 @@ local function ShowCopy(text, title)
     close:SetPoint("TOPRIGHT", -7, -6)
     local cbg = close:CreateTexture(nil, "ARTWORK")
     cbg:SetAllPoints()
-    cbg:SetColorTexture(0.14, 0.14, 0.15, 1)
+    CopySetColor(cbg, 0.14, 0.14, 0.15, 1)
     local cx = close:CreateFontString(nil, "OVERLAY")
     cx:SetFont(STANDARD_TEXT_FONT, 13, "")
     cx:SetPoint("CENTER")
     cx:SetText("X")
-    close:SetScript("OnEnter", function() cbg:SetColorTexture(0.60, 0.12, 0.10, 1) end)
-    close:SetScript("OnLeave", function() cbg:SetColorTexture(0.14, 0.14, 0.15, 1) end)
+    close:SetScript("OnEnter", function() CopySetColor(cbg, 0.60, 0.12, 0.10, 1) end)
+    close:SetScript("OnLeave", function() CopySetColor(cbg, 0.14, 0.14, 0.15, 1) end)
     close:SetScript("OnClick", function() f:Hide() end)
 
     local scroll = CreateFrame("ScrollFrame", nil, f)
@@ -417,7 +425,7 @@ local function ShowCopy(text, title)
     bar:SetValue(0)
     local track = bar:CreateTexture(nil, "BACKGROUND")
     track:SetAllPoints()
-    track:SetColorTexture(1, 1, 1, 0.06)
+    CopySetColor(track, 1, 1, 1, 0.06)
     bar:SetThumbTexture("Interface\\Buttons\\WHITE8X8")
     local thumb = bar:GetThumbTexture()
     thumb:SetSize(8, 40)
@@ -428,7 +436,7 @@ local function ShowCopy(text, title)
       syncing = true
       bar:SetMinMaxValues(0, math.max(1, max))
       bar:SetValue(math.max(0, math.min(max, scroll:GetVerticalScroll())))
-      bar:SetShown(max > 1)
+      if max > 1 then bar:Show() else bar:Hide() end
       -- 滑块的长短跟"能看到的占全部的多少"走,最短 24
       local view, all = scroll:GetHeight(), scroll:GetHeight() + max
       thumb:SetHeight(math.max(24, bar:GetHeight() * view / math.max(1, all)))
@@ -482,10 +490,15 @@ local function ShowCopy(text, title)
   copyWin:Show()
   copyWin.box:SetFocus()
   copyWin.box:HighlightText()
-  C_Timer.After(0, function() -- 滚到最底下(最新的在下面)
+  local function ScrollToLatest()
     copyWin.scroll:SetVerticalScroll(copyWin.scroll:GetVerticalScrollRange())
     copyWin.syncBar()
-  end)
+  end
+  if C_Timer and C_Timer.After then
+    C_Timer.After(0, ScrollToLatest)
+  else
+    ScrollToLatest()
+  end
 end
 
 -- 去掉颜色、图标、链接这些控制码,只留看得见的字
