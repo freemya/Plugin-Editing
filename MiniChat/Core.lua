@@ -317,6 +317,9 @@ local function Process(text, size)
 end
 
 local hooked = {}
+-- 旧客户端(尤其 1.12.1)没有 ScrollingMessageFrame:GetMessageInfo。
+-- 在 AddMessage 入口留一份最近记录,供复制按钮读取。
+local copyHistory = setmetatable({}, { __mode = "k" })
 local function HookFrame(f)
   if hooked[f] or not f.AddMessage then return end
   hooked[f] = true
@@ -329,6 +332,15 @@ local function HookFrame(f)
     end
     local ok, out = pcall(Process, text, size)
     if ok then text = out end
+    if type(text) == "string" and not IsSecret(text) then
+      local history = copyHistory[self]
+      if not history then
+        history = {}
+        copyHistory[self] = history
+      end
+      history[#history + 1] = text
+      if #history > 300 then table.remove(history, 1) end
+    end
     return orig(self, text, ...)
   end
 end
@@ -489,11 +501,27 @@ ns.ShowCopy = function(text, title) ShowCopy(text, title) end
 local function CopyFrame(f)
   local lines = {}
   local n = f.GetNumMessages and f:GetNumMessages() or 0
-  for i = math.max(1, n - 299), n do -- 最多最近 300 行
-    local ok, text = pcall(f.GetMessageInfo, f, i)
-    if ok and type(text) == "string" and not IsSecret(text) then
-      local ok2, plain = pcall(Plain, text)
-      lines[#lines + 1] = ok2 and plain or text
+  -- 新客户端优先直接读取聊天框自身保存的历史。
+  if f.GetMessageInfo then
+    for i = math.max(1, n - 299), n do -- 最多最近 300 行
+      local ok, text = pcall(f.GetMessageInfo, f, i)
+      if ok and type(text) == "string" and not IsSecret(text) then
+        local ok2, plain = pcall(Plain, text)
+        lines[#lines + 1] = ok2 and plain or text
+      end
+    end
+  end
+  -- 1.12.1 等旧客户端没有 GetMessageInfo:使用 AddMessage 钩子保存的记录。
+  if #lines == 0 then
+    local history = copyHistory[f]
+    if history then
+      for i = 1, #history do
+        local text = history[i]
+        if type(text) == "string" and not IsSecret(text) then
+          local ok, plain = pcall(Plain, text)
+          lines[#lines + 1] = ok and plain or text
+        end
+      end
     end
   end
   if #lines == 0 then
