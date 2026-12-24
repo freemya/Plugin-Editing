@@ -959,7 +959,7 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 		-- process _onstate-unit itself. Route the state driver through the
 		-- parent SecureHandlerStateTemplate and update the protected child there.
 		self.frame.content:SetAttribute("_onstate-unit"..i, [[
-			local child = self:GetFrameRef("child + `i` + ")
+			local child = self:GetFrameRef("child]]..i..[[")
 			child:SetAttribute("unit", newstate)
 		]])
 
