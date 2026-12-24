@@ -917,8 +917,8 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 
 	for i = 1,5 do
 
-		-- The real unit of the frame.
-		local realUnit = ns.IsInTestMode and "player" or unit..i
+		-- Use player as the first slot's fallback in solo mode.
+		local realUnit = (ns.IsInTestMode or i == 1) and "player" or unit..i
 
 		-- Spawn our unit button and parent it to our visibility driver.
 		local unitButton = ns.UnitFrame.Spawn(realUnit, ns.Prefix.."UnitFrame"..name..i)
@@ -946,17 +946,11 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 			table_insert(driver, "[vehicleui,nogroup:raid]"..partyPetUnit)
 		end
 
-		-- A solo player has no party1/raid1 token; bind the first Raid5 slot to player.
-		if (i == 1) then
-			table_insert(driver, "[nogroup]player")
-		end
-
-		-- Group type dependant units.
-		-- *Our frames should use raid units when available, party otherwise.
+		-- Explicitly bind party and raid members; use player as the solo fallback in slot 1.
+		table_insert(driver, "[group:party]"..partyUnit)
 		table_insert(driver, "[group:raid]"..raidUnit)
-		table_insert(driver, "[nogroup:raid]"..partyUnit)
 
-		-- Use a fallback unit.
+		-- Use a fallback unit when no group condition matches.
 		table_insert(driver, realUnit)
 
 		-- Apply our custom unit driver.
