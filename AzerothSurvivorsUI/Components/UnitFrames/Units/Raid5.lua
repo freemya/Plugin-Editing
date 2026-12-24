@@ -708,6 +708,15 @@ GroupHeader.UpdateVisibilityDriver = function(self)
 
 	self.visibility = table_concat(driver, ";")
 
+	-- SecureHandlerStateTemplate needs an explicit handler for visibility state changes.
+	self:SetAttribute("_onstate-visibility", [[
+		if newstate == "show" then
+			self:Show()
+		else
+			self:Hide()
+		end
+	]])
+
 	UnregisterAttributeDriver(self, "state-visibility")
 	RegisterAttributeDriver(self, "state-visibility", self.visibility)
 
