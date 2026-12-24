@@ -931,7 +931,9 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 		-- Let's create a magic unit driver for this one.
 		local driver = {}
 
-		local raidUnit, partyUnit = unit..i, "party"..i
+		local raidUnit = unit..i
+		-- Party unit tokens exclude the player: slot 1 is player, slots 2-5 are party1-4.
+		local partyUnit = (i == 1) and "player" or ("party"..(i - 1))
 		local raidPetUnit, partyPetUnit = raidUnit.."pet", partyUnit.."pet"
 
 		-- Vehicle toggling
@@ -946,11 +948,11 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 			table_insert(driver, "[vehicleui,nogroup:raid]"..partyPetUnit)
 		end
 
-		-- Explicitly bind party and raid members; use player as the solo fallback in slot 1.
+		-- Party tokens exclude the player, so slot 1 is player and slots 2-5 are party1-4.
 		table_insert(driver, "[group:party]"..partyUnit)
 		table_insert(driver, "[group:raid]"..raidUnit)
 
-		-- Use a fallback unit when no group condition matches.
+		-- Solo fallback: only slot 1 represents the player; other slots remain empty raid tokens.
 		table_insert(driver, realUnit)
 
 		-- Apply our custom unit driver.
