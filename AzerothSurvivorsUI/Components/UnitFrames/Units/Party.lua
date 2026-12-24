@@ -764,7 +764,8 @@ GroupHeader.UpdateVisibilityDriver = function(self)
 		if (TESTMODE) then
 			table_insert(driver, "show")
 		end
-		table_insert(driver, "[group:party,nogroup:raid]"..(db.useInParties and "show" or "hide"))
+		-- Normal parties are handled by Raid5 to avoid duplicate frames.
+		table_insert(driver, "[group:party,nogroup:raid]hide")
 		table_insert(driver, "[@raid26,exists]"..(db.useInRaid40 and "show" or "hide"))
 		table_insert(driver, "[@raid11,exists]"..(db.useInRaid25 and "show" or "hide"))
 		table_insert(driver, "[@raid6,exists]"..(db.useInRaid10 and "show" or "hide"))
