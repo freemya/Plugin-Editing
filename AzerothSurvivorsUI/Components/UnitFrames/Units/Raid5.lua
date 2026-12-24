@@ -696,7 +696,7 @@ GroupHeader.UpdateVisibilityDriver = function(self)
 	local db = RaidFrame5Mod.db.profile
 	if (db.enabled) then
 		-- Use the Raid5 layout for solo players and normal 2-5 player parties.
-		table_insert(driver, "[solo]show")
+		table_insert(driver, "[nogroup]show")
 		table_insert(driver, "[group:party,nogroup:raid]show")
 		table_insert(driver, "[@raid26,exists]"..(db.useInRaid40 and "show" or "hide"))
 		table_insert(driver, "[@raid11,exists]"..(db.useInRaid25 and "show" or "hide"))
@@ -939,7 +939,7 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 
 		-- A solo player has no party1/raid1 token; bind the first Raid5 slot to player.
 		if (i == 1) then
-			table_insert(driver, "[solo]player")
+			table_insert(driver, "[nogroup]player")
 		end
 
 		-- Group type dependant units.
