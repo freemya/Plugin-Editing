@@ -1,0 +1,466 @@
+﻿D:\oldgame\wow3\1\Interface\AddOns\!AzerothSurvivorsCompat\Compat.lua:143: -- Action, pet and stance buttons only: not oUF's SecureUnitButtonTemplate.
+D:\oldgame\wow3\1\Interface\AddOns\!AzerothSurvivorsCompat\Compat.lua:434: define("CompactRaidFrameManager_SetSetting", function() end);
+D:\oldgame\wow3\1\Interface\AddOns\!AzerothSurvivorsCompat\Compat.lua:713: define("CompactRaidFrameContainer", CreateFrame("Frame"));
+D:\oldgame\wow3\1\Interface\AddOns\!AzerothSurvivorsCompat\Compat.lua:714: define("CompactRaidFrameManager", CreateFrame("Frame"));
+D:\oldgame\wow3\1\Interface\AddOns\!AzerothSurvivorsCompat\Compat.lua:979: define("IsInRaid", function() return (GetNumRaidMembers and GetNumRaidMembers() or 0) > 0; end);
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceBucket-3.0\AceBucket-3.0.lua:14: --   { ["player"] = 2, ["target"] = 1, ["party1"] = 1 }
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:621: frame.accept:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:625: self:SetScript("OnClick", nil)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:626: frame.cancel:SetScript("OnClick", nil)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:629: frame.cancel:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:632: self:SetScript("OnClick", nil)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:633: frame.accept:SetScript("OnClick", nil)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:653: frame.accept:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceConfig-3.0\AceConfigDialog-3.0\AceConfigDialog-3.0.lua:1178: control:SetCallback("OnClick",ActivateControl)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\AceGUI-3.0.lua:22: -- btn:SetCallback("OnClick", function() print("Click!") end)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-Frame.lua:19: local function Button_OnClick(frame)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-Frame.lua:200: closebutton:SetScript("OnClick", Button_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-TabGroup.lua:197: local function Tab_OnClick(frame)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-TabGroup.lua:301: tab:SetScript("OnClick", Tab_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-TreeGroup.lua:173: local function Expand_OnClick(frame)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-TreeGroup.lua:181: local function Button_OnClick(frame)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-TreeGroup.lua:183: self:Fire("OnClick", frame.uniquevalue, frame.selected)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-TreeGroup.lua:328: button:SetScript("OnClick",Button_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-TreeGroup.lua:334: button.toggle:SetScript("OnClick",Expand_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-Window.lua:30: local function closeOnClick(this)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIContainer-Window.lua:261: close:SetScript("OnClick", closeOnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Button.lua:19: local function Button_OnClick(frame, ...)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Button.lua:22: frame.obj:Fire("OnClick", ...)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Button.lua:81: frame:SetScript("OnClick", Button_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-ColorPicker.lua:56: local function ColorSwatch_OnClick(frame)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-ColorPicker.lua:178: frame:SetScript("OnClick", ColorSwatch_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-DropDown-Items.lua:300: local function Frame_OnClick(this, button)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-DropDown-Items.lua:303: self:Fire("OnClick")
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-DropDown-Items.lua:312: self.frame:SetScript("OnClick", Frame_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-DropDown-Items.lua:341: local function Frame_OnClick(this, button)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-DropDown-Items.lua:368: self.frame:SetScript("OnClick", Frame_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-DropDown.lua:701: button:SetScript("OnClick",Dropdown_TogglePullout)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-DropDown.lua:710: button_cover:SetScript("OnClick",Dropdown_TogglePullout)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-EditBox.lua:119: local function Button_OnClick(frame)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-EditBox.lua:248: button:SetScript("OnClick", Button_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Icon.lua:25: local function Button_OnClick(frame, button)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Icon.lua:26: frame.obj:Fire("OnClick", button)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Icon.lua:110: frame:SetScript("OnClick", Button_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-InteractiveLabel.lua:22: local function Label_OnClick(frame, button)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-InteractiveLabel.lua:23: frame.obj:Fire("OnClick", button)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-InteractiveLabel.lua:76: frame:SetScript("OnMouseDown", Label_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Keybinding.lua:28: local function Keybinding_OnClick(frame, button)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Keybinding.lua:195: button:RegisterForClicks("AnyDown")
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-Keybinding.lua:198: button:SetScript("OnClick", Keybinding_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-MultiLineEditBox.lua:58: local function OnClick(self)                                                     -- Button
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceGUI-3.0\widgets\AceGUIWidget-MultiLineEditBox.lua:301: button:SetScript("OnClick", OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\Ace3\AceHook-3.0\AceHook-3.0.lua:46: OnClick = true,
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\AddonList.lua:215: close:SetScript("OnClick", function() win:Hide(); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\AddonList.lua:276: r.box:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\AddonList.lua:286: r:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\AddonList.lua:356: reload:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\AddonList.lua:450: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Bag.lua:253: throw:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Bag.lua:344: b.worn:SetTexture("Interface\\RAIDFRAME\\ReadyCheck-Ready");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Bag.lua:385: b:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Controller.lua:375: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Dash.lua:191: button:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Dash.lua:381: button:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\DeathLog.lua:219: close:SetScript("OnClick", function() win:Hide(); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\DeathLog.lua:455: button:SetScript("OnClick", Toggle);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\EditMode.lua:468: m:RegisterForClicks("RightButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\EditMode.lua:521: m:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\EditMode.lua:563: local function BarButton(label, width, x, onClick)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\EditMode.lua:576: b:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\EditMode.lua:577: b:SetScript("OnClick", onClick);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\EditMode.lua:683: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Emotes.lua:299: b:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Emotes.lua:319: b:SetScript("OnClick", function(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Emotes.lua:395: p:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Friends.lua:419: close:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:72: b:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:116: close:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:206: addButton:SetScript("OnClick", Add);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:265: r.act:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:280: r.x:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:450: openButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:497: local function RoundButton(name, tip, onClick)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:502: b:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:513: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\FriendsWindow.lua:515: onClick();
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\GameMenu.lua:54: return (GetNumPartyMembers() or 0) > 0 or (GetNumRaidMembers() or 0) > 0;
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\GameMenu.lua:81: endRun:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\GameMenu.lua:89: endAll:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Graphics.lua:520: -- OptionsCheckButtonTemplate's own OnClick only plays the toggle sound, so the click writes
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Graphics.lua:522: b:HookScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Graphics.lua:552: b:HookScript("OnClick", b.Refresh);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Graphics.lua:1039: button:HookScript("OnClick", CommitGxApi);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Handover.lua:183: button:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Hub.lua:81: b:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Hub.lua:105: b:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Hub.lua:191: reset:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Inspect.lua:381: close:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Inspect.lua:396: close:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Inspect.lua:1275: button:HookScript("OnClick", function(self, mouseButton)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Inspect.lua:1298: local button = _G["RaidGroupButton" .. i];
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Inspect.lua:1301: button:HookScript("OnClick", function(self, mouseButton)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\LootBags.lua:299: take:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\LootBags.lua:306: pick:SetScript("OnClick", function() RequestPickup(card.bagId); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Meter.lua:345: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Meter.lua:465: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Meter.lua:709: reset:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\MinimalBar.lua:99: f:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Mount.lua:40: button:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Mount.lua:129: button:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Net.lua:203: local grouped = GetNumPartyMembers() > 0 or GetNumRaidMembers() > 0;
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingBuild.lua:150: b:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:181: local function FlatButton(parent, label, width, height, onClick, size)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:185: b:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:217: b:SetScript("OnClick", onClick);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:289: close:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:302: close:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:391: b:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:410: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:568: c:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:604: c:SetScript("OnClick", function(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:1101: b:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:1168: p.hub:SetScript("OnClick", HubClick);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:1187: b:SetScript("OnClick", NodeClick);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:1307: local function Toggle(label, tip, x, y, width, onClick)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:1308: local b = FlatButton(simView, label, width, 24, onClick, 13);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:1691: opener:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\ProvingGround.lua:1706: opener:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\RunMap.lua:671: tab:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\RunMap.lua:815: toggle:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Settings.lua:285: box:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Settings.lua:392: -- OptionsCheckButtonTemplate's own OnClick only plays the toggle sound; the stock rows reach their
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Settings.lua:395: b:HookScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Spectate.lua:128: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Spectate.lua:147: local raid = GetNumRaidMembers and GetNumRaidMembers() or 0;
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Spoils.lua:328: previous:SetScript("OnClick", function() TurnPage(-1); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Spoils.lua:329: nextPage:SetScript("OnClick", function() TurnPage(1); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Spoils.lua:396: b:SetScript("OnClick", function() Send(command); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Spoils.lua:404: menuButton:SetScript("OnClick", function() Logout(); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Spoils.lua:828: for _, unit in ipairs({ "player", "party1", "party2", "party3", "party4" }) do
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\StockWindows.lua:28: "ToggleRaidFrame", "ShowWhoPanel", "ToggleFrame_Calendar",
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\StockWindows.lua:75: Blizzard_RaidUI = "RaidFrame",
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\TouchControls.lua:39: button:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\TouchControls.lua:48: button:SetScript("OnClick", click);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Voice.lua:12: -- unit frames of any layout (AzerothSurvivorsUI's party, Raid5, Raid25, Raid40), found by their
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Voice.lua:160: return GetNumPartyMembers() > 0 or GetNumRaidMembers() > 0;
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Voice.lua:308: b:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Voice.lua:330: micButton:SetScript("OnClick", function(_, which)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Voice.lua:338: speakerButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Voice.lua:367: volumeButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:427: selectHero:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:437: row.gear:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:457: prevButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:462: nextButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:467: cameraButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:473: selfButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:478: spellsButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:483: meterButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:488: groupButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:492: pauseButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:495: stopButton:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:498: prevEvent:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Watch.lua:502: nextEvent:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\CommunityMaps.lua:135: c:RegisterForClicks("LeftButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\CommunityMaps.lua:160: c:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\EditorKit.lua:305: function kit.button(parent, label, width, height, onClick, size)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\EditorKit.lua:308: b:RegisterForClicks("LeftButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\EditorKit.lua:357: b:SetScript("OnClick", onClick)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\EditorKit.lua:395: e.clear:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\EditorKit.lua:521: close:RegisterForClicks("LeftButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\EditorKit.lua:529: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\EditorKit.lua:815: b:RegisterForClicks("LeftButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\ModelLibrary.lua:242: row:SetScript("OnClick", function() setScope(def[1]) end)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\ModelLibrary.lua:295: row:SetScript("OnClick", function() setFolder(entry.folder) end)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\ModelLibrary.lua:390: c:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\ModelLibrary.lua:415: c:SetScript("OnClick", function(self, mouse)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\SurvivorsEditor.lua:96: b:SetScript("OnClick", click)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\SurvivorsEditor.lua:2044: tile:SetScript("OnClick", slot[3])
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\SurvivorsEditor.lua:2302: h:RegisterForClicks("RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\SurvivorsEditor.lua:2306: h:SetScript("OnClick", function(_, mouse)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\TextureLibrary.lua:98: row:SetScript("OnClick", function() setFolder(entry.folder) end)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\TextureLibrary.lua:191: c:RegisterForClicks("LeftButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Editor\TextureLibrary.lua:204: c:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Generated\Content.lua:454: { key = "pandaria_1009", name = "Heart of Fear", sub = "Hive Core", boss = "Hive Core", minute = 8, icon = "Achievement_Raid_MantidRaid01", world = 5, bosses = { { name = "Tunnel Warden", minute = 2 }, { name = "Wing Current", minute = 4 }, { name = "Brood Barrier", minute = 6 }, { name = "Hive Core", minute = 8 } } },
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\Generated\Content.lua:460: { key = "mists_of_pandaria", name = "MISTS OF PANDARIA", zones = {  }, preview = { { name = "The Jade Forest", icon = "Achievement_Zone_JadeForest" }, { name = "Valley of the Four Winds", icon = "Achievement_Zone_ValleyofFourWinds" }, { name = "Krasarang Wilds", icon = "Achievement_Zone_KrasarangWilds" }, { name = "Kun-Lai Summit", icon = "Achievement_Zone_KunLaiSummit" }, { name = "Townlong Steppes", icon = "Achievement_Zone_TownlongSteppes" }, { name = "Dread Wastes", icon = "Achievement_Zone_DreadWastes" }, { name = "Vale of Eternal Blossoms", icon = "Achievement_Zone_ValeofEternalBlossoms" }, { name = "Mogu'shan Vaults", icon = "Achievement_Moguraid_01" }, { name = "Heart of Fear", icon = "Achievement_Raid_MantidRaid01" }, { name = "Terrace of Endless Spring", icon = "Achievement_Raid_TerraceOfEndlessSpring01" }, { name = "Throne of Thunder", icon = "Achievement_Boss_LeiShen" }, { name = "Siege of Orgrimmar", icon = "Achievement_Raid_SoO_Orgrimmar_outdoors" } } },
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Bag.lua:253: throw:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Bag.lua:344: b.worn:SetTexture("Interface\\RAIDFRAME\\ReadyCheck-Ready");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Bag.lua:385: b:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Spoils.lua:328: previous:SetScript("OnClick", function() TurnPage(-1); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Spoils.lua:329: nextPage:SetScript("OnClick", function() TurnPage(1); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Spoils.lua:396: b:SetScript("OnClick", function() Send(command); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Spoils.lua:404: menuButton:SetScript("OnClick", function() Logout(); end);
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivors\新建文件夹\Spoils.lua:828: for _, unit in ipairs({ "player", "party1", "party2", "party3", "party4" }) do
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsAPI\Anchors.lua:224: local raid = GetNumRaidMembers and GetNumRaidMembers() or 0;
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsAPI\Api.lua:270: -- ("player", "party1", ...) or a hero's name, as UnitName gives it.
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsAPI\Meter.lua:264: local raid = GetNumRaidMembers and GetNumRaidMembers() or 0;
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:82: button:RegisterForClicks("AnyUp","AnyDown")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:84: button:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:89: button:SetScript("OnClick", function(self, button, down)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:100: button:SetScript("OnClick", function(self, button, down)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:123: button:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:129: button:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:185: toggle:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Elements\MicroMenu.lua:193: toggle:SetAttribute("_onclick", [[
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Prototypes\ButtonBar.lua:125: button:RegisterForClicks(self.config.clickOnDown and "AnyDown" or "AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Prototypes\PetButton.lua:99: button:RegisterForClicks("AnyUp", "AnyDown")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\ActionBars\Prototypes\PetButton.lua:101: button:RegisterForClicks("AnyUp") -- works in retail or require AnyDown too?
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Auras\Auras.lua:405: local proxy = CreateFrame("Button", buffs:GetName().."ProxyButton", buffs, "SecureUnitButtonTemplate, SecureHandlerEnterLeaveTemplate")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Auras\Auras.lua:466: button:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Auras\Auras.lua:467: button:SetAttribute("_onclick", [[
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Auras\AuraTemplates.xml:16: self:RegisterForClicks("RightButtonDown","RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Auras\AuraTemplates.xml:18: self:RegisterForClicks("RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Misc\ChatFrames.lua:499: bottom:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Misc\Info.lua:128: local Time_OnClick = function(self, mouseButton)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Misc\Info.lua:271: timeFrame:SetScript("OnClick", Time_OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Misc\Info.lua:272: timeFrame:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Misc\Minimap.lua:51: -- GLOBALS: MinimapZoomIn, MinimapZoomOut, Minimap_OnClick
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\Misc\Minimap.lua:343: local func = Minimap.OnClick or Minimap_OnClick
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\UnitFrame.lua:110: self:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\UnitFrames.xml:30: <Script file="Units\Raid5.lua"/>
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\UnitFrames.xml:31: <Script file="Units\Raid25.lua"/>
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\UnitFrames.xml:32: <Script file="Units\Raid40.lua"/>
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Auras\AuraStyling.lua:68: local OnClick = function(self, button, down)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Auras\AuraStyling.lua:81: aura:RegisterForClicks("RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Auras\Classic\Classic_AuraStyling.lua:65: local OnClick = function(self, button, down)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Auras\Classic\Classic_AuraStyling.lua:79: aura:RegisterForClicks("RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:60: useInRaid5 = false, -- show in raid groups of 1-5 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:61: useInRaid10 = false, -- show in raid groups of 6-10 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:62: useInRaid25 = false, -- show in raid groups of 11-25 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:63: useInRaid40 = false, -- show in raid groups of 26-40 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:306: -- SetPortraitTexture (party1-4 included): the portrait is that, always.
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:370: -- benilla does not run; size it here as the Raid5 style does.
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:768: table_insert(driver, "[@raid26,exists]"..(db.useInRaid40 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:769: table_insert(driver, "[@raid11,exists]"..(db.useInRaid25 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:770: table_insert(driver, "[@raid6,exists]"..(db.useInRaid10 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:771: table_insert(driver, "[group:raid]"..(db.useInRaid5 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Party.lua:781: self:SetAttribute("showRaid", db.useInRaid5 or db.useInRaid10 or db.useInRaid25 or db.useInRaid40)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:29: local RaidFrame25Mod = ns:NewModule("RaidFrame25", ns.UnitFrameModule, "LibMoreEvents-1.0", "AceHook-3.0")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:30: RaidFrame25Mod:SetEnabledState(false)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:35: -- GLOBALS: CompactRaidFrameContainer, CompactRaidFrameManager, CompactRaidFrameManager_SetSetting
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:59: useInRaid5 = false, -- show in raid groups of 1-5 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:60: useInRaid10 = true, -- show in raid groups of 6-10 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:61: useInRaid25 = true, -- show in raid groups of 11-25 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:62: useInRaid40 = false, -- show in raid groups of 26-40 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:80: RaidFrame25Mod.GenerateDefaults = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:366: local db = ns.GetConfig("RaidFrames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:724: local db = RaidFrame25Mod.db.profile
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:727: table_insert(driver, "[@raid26,exists]"..(db.useInRaid40 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:728: table_insert(driver, "[@raid11,exists]"..(db.useInRaid25 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:729: table_insert(driver, "[@raid6,exists]"..(db.useInRaid10 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:730: table_insert(driver, "[group:raid]"..(db.useInRaid5 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:740: self:SetAttribute("showRaid", db.useInRaid5 or db.useInRaid10 or db.useInRaid25 or db.useInRaid40)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:746: RaidFrame25Mod.DisableBlizzard = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:749: CompactRaidFrameManager_SetSetting("IsShown", "0")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:751: CompactRaidFrameContainer:UnregisterAllEvents()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:752: CompactRaidFrameManager:UnregisterAllEvents()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:753: CompactRaidFrameManager:SetParent(ns.Hider)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:756: RaidFrame25Mod.OnEvent = function(self, event, ...)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:766: RaidFrame25Mod.GetHeaderAttributes = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:769: return ns.Prefix.."Raid25", nil, nil,
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:770: "initial-width", ns.GetConfig("RaidFrames").UnitSize[1],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:771: "initial-height", ns.GetConfig("RaidFrames").UnitSize[2],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:796: RaidFrame25Mod.GetHeaderSize = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:797: local config = ns.GetConfig("RaidFrames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:803: RaidFrame25Mod.UpdateHeader = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:830: RaidFrame25Mod.UpdateHeaderAnchorPoint = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:862: RaidFrame25Mod.UpdateUnits = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:875: RaidFrame25Mod.Update = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:880: RaidFrame25Mod.CreateUnitFrames = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:882: local name = "Raid25"
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:906: RaidFrame25Mod.OnEnable = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:908: LoadAddOn("Blizzard_CompactRaidFrames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:918: RaidFrame25Mod.OnInitialize = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid25.lua:922: RaidFrame25Mod.DelayedEnable = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:29: local RaidFrame40Mod = ns:NewModule("RaidFrame40", ns.UnitFrameModule, "LibMoreEvents-1.0", "AceHook-3.0")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:30: RaidFrame40Mod:SetEnabledState(false)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:35: -- GLOBALS: CompactRaidFrameContainer, CompactRaidFrameManager, CompactRaidFrameManager_SetSetting
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:59: useInRaid5 = false, -- show in raid groups of 1-5 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:60: useInRaid10 = false, -- show in raid groups of 6-10 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:61: useInRaid25 = false, -- show in raid groups of 11-25 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:62: useInRaid40 = true, -- show in raid groups of 26-40 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:80: RaidFrame40Mod.GenerateDefaults = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:366: local db = ns.GetConfig("RaidFrames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:723: local db = RaidFrame40Mod.db.profile
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:726: table_insert(driver, "[@raid26,exists]"..(db.useInRaid40 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:727: table_insert(driver, "[@raid11,exists]"..(db.useInRaid25 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:728: table_insert(driver, "[@raid6,exists]"..(db.useInRaid10 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:729: table_insert(driver, "[group:raid]"..(db.useInRaid5 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:739: self:SetAttribute("showRaid", db.useInRaid5 or db.useInRaid10 or db.useInRaid25 or db.useInRaid40)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:745: RaidFrame40Mod.DisableBlizzard = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:748: CompactRaidFrameManager_SetSetting("IsShown", "0")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:750: CompactRaidFrameContainer:UnregisterAllEvents()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:751: CompactRaidFrameManager:UnregisterAllEvents()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:752: CompactRaidFrameManager:SetParent(ns.Hider)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:755: RaidFrame40Mod.OnEvent = function(self, event, ...)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:765: RaidFrame40Mod.GetHeaderAttributes = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:768: return ns.Prefix.."Raid40", nil, nil,
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:769: "initial-width", ns.GetConfig("RaidFrames").UnitSize[1],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:770: "initial-height", ns.GetConfig("RaidFrames").UnitSize[2],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:795: RaidFrame40Mod.GetHeaderSize = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:796: local config = ns.GetConfig("RaidFrames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:802: RaidFrame40Mod.UpdateHeader = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:829: RaidFrame40Mod.UpdateHeaderAnchorPoint = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:861: RaidFrame40Mod.UpdateUnits = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:874: RaidFrame40Mod.Update = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:879: RaidFrame40Mod.CreateUnitFrames = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:881: local name = "Raid40"
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:905: RaidFrame40Mod.OnEnable = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:907: LoadAddOn("Blizzard_CompactRaidFrames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:917: RaidFrame40Mod.OnInitialize = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid40.lua:921: RaidFrame40Mod.DelayedEnable = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:29: local RaidFrame5Mod = ns:NewModule("RaidFrame5", ns.UnitFrameModule, "LibMoreEvents-1.0", "AceHook-3.0")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:30: RaidFrame5Mod:SetEnabledState(false)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:35: -- GLOBALS: CompactRaidFrameContainer, CompactRaidFrameManager, CompactRaidFrameManager_SetSetting
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:58: useInRaid5 = true, -- show in raid groups of 1-5 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:59: useInRaid10 = false, -- show in raid groups of 6-10 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:60: useInRaid25 = false, -- show in raid groups of 11-25 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:61: useInRaid40 = false, -- show in raid groups of 26-40 players
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:79: RaidFrame5Mod.GenerateDefaults = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:318: local db = ns.GetConfig("Raid5Frames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:696: local db = RaidFrame5Mod.db.profile
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:699: table_insert(driver, "[@raid26,exists]"..(db.useInRaid40 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:700: table_insert(driver, "[@raid11,exists]"..(db.useInRaid25 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:701: table_insert(driver, "[@raid6,exists]"..(db.useInRaid10 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:702: table_insert(driver, "[group:raid]"..(db.useInRaid5 and "show" or "hide"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:712: self:SetAttribute("showRaid", db.useInRaid5 or db.useInRaid10 or db.useInRaid25 or db.useInRaid40)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:745: RaidFrame5Mod.GetCalculatedHeaderSize = function(self, numDisplayed)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:747: local config = ns.GetConfig("Raid5Frames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:797: RaidFrame5Mod.ConfigureChildren = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:801: local config = ns.GetConfig("Raid5Frames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:878: RaidFrame5Mod.DisableBlizzard = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:881: CompactRaidFrameManager_SetSetting("IsShown", "0")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:883: CompactRaidFrameContainer:UnregisterAllEvents()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:884: CompactRaidFrameManager:UnregisterAllEvents()
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:885: CompactRaidFrameManager:SetParent(ns.Hider)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:888: RaidFrame5Mod.GetHeaderSize = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:892: RaidFrame5Mod.CreateUnitFrames = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:894: local unit, name = "raid", "Raid5"
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:900: self.frame.content = CreateFrame("Frame", ns.Prefix.."Raid5Frames", UIParent, "SecureHandlerStateTemplate")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:960: RaidFrame5Mod.UpdateHeader = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:970: local config = ns.GetConfig("Raid5Frames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:992: RaidFrame5Mod.UpdateHeaderAnchorPoint = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:1024: RaidFrame5Mod.UpdateUnits = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:1037: RaidFrame5Mod.Update = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:1042: RaidFrame5Mod.OnEvent = function(self, event, ...)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:1061: RaidFrame5Mod.OnEnable = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:1064: LoadAddOn("Blizzard_CompactRaidFrames")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:1075: RaidFrame5Mod.OnInitialize = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Components\UnitFrames\Units\Raid5.lua:1079: RaidFrame5Mod.DelayedEnable = function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Core\Debugging.lua:73: "Blizzard_CompactRaidFrames",
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Core\MovableFrameManager.lua:276: anchor:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Core\MovableFrameManager.lua:280: anchor:SetScript("OnClick", Anchor.OnClick)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Core\MovableFrameManager.lua:701: Anchor.OnClick = function(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Core\MovableFrameManager.lua:1103: val:OnClick("LeftButton")
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\ArenaEnemyUnitFrames.lua:149: ReadyCheckReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-Ready]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\ArenaEnemyUnitFrames.lua:150: ReadyCheckNotReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-NotReady]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\ArenaEnemyUnitFrames.lua:151: ReadyCheckWaitingTexture = [[Interface/RAIDFRAME/ReadyCheck-Waiting]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\PartyUnitFrames.lua:118: ReadyCheckReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-Ready]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\PartyUnitFrames.lua:119: ReadyCheckNotReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-NotReady]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\PartyUnitFrames.lua:120: ReadyCheckWaitingTexture = [[Interface/RAIDFRAME/ReadyCheck-Waiting]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\PartyUnitFrames.lua:126: ResurrectIndicatorTexture = [[Interface\RaidFrame\Raid-Icon-Rez]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames40.lua:34: ns.RegisterConfig("RaidFrames", {
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames40.lua:104: ReadyCheckReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-Ready]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames40.lua:105: ReadyCheckNotReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-NotReady]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames40.lua:106: ReadyCheckWaitingTexture = [[Interface/RAIDFRAME/ReadyCheck-Waiting]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames40.lua:112: ResurrectIndicatorTexture = [[Interface\RaidFrame\Raid-Icon-Rez]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames5.lua:34: ns.RegisterConfig("Raid5Frames", {
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames5.lua:119: ReadyCheckReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-Ready]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames5.lua:120: ReadyCheckNotReadyTexture = [[Interface/RAIDFRAME/ReadyCheck-NotReady]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Layouts\Data\RaidUnitFrames5.lua:121: ReadyCheckWaitingTexture = [[Interface/RAIDFRAME/ReadyCheck-Waiting]],
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibKeyBound-1.0\LibKeyBound-1.0.lua:102: perChar:SetScript('OnClick', function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibKeyBound-1.0\LibKeyBound-1.0.lua:112: okayBindings:SetScript('OnClick', function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibKeyBound-1.0\LibKeyBound-1.0.lua:142: cancelBindings:SetScript('OnClick', function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibKeyBound-1.0\LibKeyBound-1.0.lua:432: binder:RegisterForClicks('anyUp')
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibKeyBound-1.0\LibKeyBound-1.0.lua:451: binder:SetScript('OnClick', self.OnKeyDown)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibSharedMedia-3.0\LibSharedMedia-3.0\LibSharedMedia-3.0.lua:196: lib.MediaTable.statusbar["Blizzard Raid Bar"]               = [[Interface\RaidFrame\Raid-Bar-Hp-Fill]]
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibSpellLocks\LibSpellLocks.lua:104: -- 	"party1",
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibSpellLocks\LibSpellLocks.lua:105: -- 	"party2",
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibSpellLocks\LibSpellLocks.lua:106: -- 	"party3",
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibSpellLocks\LibSpellLocks.lua:107: -- 	"party4",
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:199: local function button_OnClick(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:205: if ( self.keepShownOnClick ) then
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:245: local function icon_OnClick(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:250: button_OnClick(buttonParent, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:288: icon_OnClick(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:353: fcw:SetScript("OnClick", function(self, button, down)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:452: f:SetScript("OnClick", function(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:453: button_OnClick(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:537: f:SetScript("OnClick", function(self)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:900: info.keepShownOnClick = [nil, 1]  --  Don't hide the dropdownlist after a button is clicked
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:1051: button:RegisterForClicks("AnyUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:1053: button:RegisterForClicks("LeftButtonUp", "RightButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:1055: button:RegisterForClicks("LeftButtonUp");
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:1167: button.keepShownOnClick = info.keepShownOnClick;
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\LibUIDropDownMenu\LibUIDropDownMenu.lua:2123: function lib:UIDropDownMenu_SetButtonClickable(level, id)
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\blizzard.lua:13: -- sourced from FrameXML/RaidFrame.lua
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\ouf.lua:228: -- Convert raid26 -> raidpet26
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\ouf.lua:460: raid40 = '[@raid26,exists] show;',
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\ouf.lua:461: raid25 = '[@raid11,exists] show;',
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\ouf.lua:462: raid10 = '[@raid6,exists] show;',
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\ouf.lua:642: header:SetAttribute('template', 'SecureUnitButtonTemplate, SecureHandlerStateTemplate, SecureHandlerEnterLeaveTemplate')
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\ouf.lua:755: local object = CreateFrame('Button', name, PetBattleFrameHider, 'SecureUnitButtonTemplate')
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\elements\healthprediction.lua:297: element.overAbsorb:SetTexture([[Interface\RaidFrame\Shield-Overshield]])
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\elements\healthprediction.lua:304: element.overHealAbsorb:SetTexture([[Interface\RaidFrame\Absorb-Overabsorb]])
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\elements\raidroleindicator.lua:47: -- not hold yet (as a co-op friend joins) prints "party2 is not in your party." each time.
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\elements\raidroleindicator.lua:48: local inRaid = (GetNumRaidMembers and GetNumRaidMembers() or 0) > 0
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\elements\resurrectindicator.lua:84: element:SetTexture([[Interface\RaidFrame\Raid-Icon-Rez]])
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Libs\oUF\elements\threatindicator.lua:115: element:SetTexture([[Interface\RAIDFRAME\UI-RaidFrame-Threat]])
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:344: suboptions.args.useInRaid5 = {
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:349: suboptions.args.useInRaid10 = {
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:354: suboptions.args.useInRaid25 = {
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:359: suboptions.args.useInRaid40 = {
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:391: local suboptions, module, setter, getter, setoption, getoption, isdisabled = GenerateGroupVisibilityOptions(50, GenerateSubOptions("RaidFrame5"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:402: options.args.raid5 = suboptions
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:407: local suboptions, module, setter, getter, setoption, getoption, isdisabled = GenerateGroupVisibilityOptions(50, GenerateSubOptions("RaidFrame25"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:415: options.args.raid25 = suboptions
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:420: local suboptions, module, setter, getter, setoption, getoption, isdisabled = GenerateGroupVisibilityOptions(50, GenerateSubOptions("RaidFrame40"))
+D:\oldgame\wow3\1\Interface\AddOns\AzerothSurvivorsUI\Options\OptionsPages\UnitFrames.lua:428: options.args.raid40 = suboptions
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer\Console.lua:47: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer\Console.lua:54: scan:SetScript("OnClick", function() AZS:RunScan("button") end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer\AZSRuntimeExplorer\Console.lua:47: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer\AZSRuntimeExplorer\Console.lua:54: scan:SetScript("OnClick", function() AZS:RunScan("button") end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer.backup-20261224-142547\Console.lua:20: close:SetPoint("TOPRIGHT",f,"TOPRIGHT",-4,-4); close:SetScript("OnClick",function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer.backup-20261224-145530\Console.lua:20: close:SetPoint("TOPRIGHT",f,"TOPRIGHT",-4,-4); close:SetScript("OnClick",function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer.backup-20261224-145530\AZSRuntimeExplorer\Console.lua:47: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer.backup-20261224-145530\AZSRuntimeExplorer\Console.lua:54: scan:SetScript("OnClick", function() AZS:RunScan("button") end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer.backup-direct-20261224-145626\Console.lua:20: close:SetPoint("TOPRIGHT",f,"TOPRIGHT",-4,-4); close:SetScript("OnClick",function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer.backup-direct-20261224-145626\AZSRuntimeExplorer\Console.lua:47: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\AZSRuntimeExplorer.backup-direct-20261224-145626\AZSRuntimeExplorer\Console.lua:54: scan:SetScript("OnClick", function() AZS:RunScan("button") end)
+D:\oldgame\wow3\1\Interface\AddOns\ECProbe\ECProbe.lua:244: local names = { "OnClick", "OnEnter", "OnLeave", "OnShow", "OnHide", "OnMouseUp", "OnMouseDown", "OnLoad", "OnUpdate" }
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:126: local UpdateFlyout, ShowGrid, HideGrid, UpdateGrid, SetupSecureSnippets, WrapOnClick
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:243: button:RegisterForClicks("AnyDown", "AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:271: WrapOnClick(button)
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:508: function WrapOnClick(button, unwrapheader)
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:509: -- unwrap OnClick until we got our old script out
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:513: wrapheader = unwrapheader:UnwrapScript(button, "OnClick")
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:517: -- Wrap OnClick, to catch changes to actions that are applied with a click on the button.
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:518: button.header:WrapScript(button, "OnClick", [[
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:608: WrapOnClick(self, oldheader)
+D:\oldgame\wow3\1\Interface\AddOns\LibActionButton-1.0\LibActionButton-1.0.lua:3030: WrapOnClick(button)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:194: b:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:217: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:224: b:SetScript("OnClick", function(self, mouse)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:402: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:642: b:SetScript("OnClick", function() CopyFrame(f) end)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:844: b:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:877: b:SetScript("OnClick", function(_, button)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Core.lua:960: for _, fn in ipairs({ "FCF_Tab_OnClick", "FCFDock_SelectWindow" }) do
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:136: local function Btn(parent, text, w, h, onClick)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:144: b:SetScript("OnClick", function(self) if onClick then onClick(self) end end)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:254: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:327: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:443: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:494: b:SetScript("OnClick", function() OpenColorPicker(ns.TabColor(item.tab)) end)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:537: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Options.lua:614: b:SetScript("OnClick", function() Select(i) end)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:122: catcher:RegisterForClicks("AnyUp")
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:123: catcher:SetScript("OnClick", HideMenu)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:156: b:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:308: r:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:363: r:SetScript("OnClick", function(self, button)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:559: close:SetScript("OnClick", function() f:Hide() end)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:562: local function SmallBtn(parent, text, w, onClick, tip)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:590: b:SetScript("OnClick", onClick)
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:642: headerBtn:RegisterForClicks("RightButtonUp")
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:643: headerBtn:SetScript("OnClick", function()
+D:\oldgame\wow3\1\Interface\AddOns\MiniChat\Whisper.lua:837: b:SetScript("OnClick", ns.ToggleWhisper)
