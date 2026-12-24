@@ -955,8 +955,16 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 		-- Solo fallback: only slot 1 represents the player; other slots remain empty raid tokens.
 		table_insert(driver, realUnit)
 
-		-- Apply our custom unit driver.
-		RegisterAttributeDriver(unitButton, "unit", table_concat(driver, ";"))
+		-- The unit button only inherits SecureUnitButtonTemplate, so it cannot
+		-- process _onstate-unit itself. Route the state driver through the
+		-- parent SecureHandlerStateTemplate and update the protected child there.
+		self.frame.content:SetAttribute("_onstate-unit"..i, [[
+			local child = self:GetFrameRef("child + `i` + ")
+			child:SetAttribute("unit", newstate)
+		]])
+
+		-- Apply the unit driver to the secure parent, which owns the state handler.
+		RegisterAttributeDriver(self.frame.content, "state-unit"..i, table_concat(driver, ";"))
 	end
 
 	self:UpdateHeader()
