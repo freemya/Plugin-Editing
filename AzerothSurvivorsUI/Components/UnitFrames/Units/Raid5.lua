@@ -54,7 +54,7 @@ local defaults = { profile = ns:Merge({
 
 	enabled = true,
 
-	useInParties = false, -- show in non-raid parties
+	useInParties = true, -- show in non-raid parties
 	useInRaid5 = true, -- show in raid groups of 1-5 players
 	useInRaid10 = false, -- show in raid groups of 6-10 players
 	useInRaid25 = false, -- show in raid groups of 11-25 players
@@ -695,7 +695,9 @@ GroupHeader.UpdateVisibilityDriver = function(self)
 
 	local db = RaidFrame5Mod.db.profile
 	if (db.enabled) then
-		table_insert(driver, "[group:party,nogroup:raid]"..(db.useInParties and "show" or "hide"))
+		-- Use the Raid5 layout for solo players and normal 2-5 player parties.
+		table_insert(driver, "[solo]show")
+		table_insert(driver, "[group:party,nogroup:raid]show")
 		table_insert(driver, "[@raid26,exists]"..(db.useInRaid40 and "show" or "hide"))
 		table_insert(driver, "[@raid11,exists]"..(db.useInRaid25 and "show" or "hide"))
 		table_insert(driver, "[@raid6,exists]"..(db.useInRaid10 and "show" or "hide"))
@@ -710,7 +712,7 @@ GroupHeader.UpdateVisibilityDriver = function(self)
 	RegisterAttributeDriver(self, "state-visibility", self.visibility)
 
 	self:SetAttribute("showRaid", db.useInRaid5 or db.useInRaid10 or db.useInRaid25 or db.useInRaid40)
-	self:SetAttribute("showParty", db.useInParties)
+	self:SetAttribute("showParty", true)
 	self:SetAttribute("showPlayer", true)
 
 end
@@ -933,6 +935,11 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 			-- *Our frames should use raid units when available, party otherwise.
 			table_insert(driver, "[vehicleui,group:raid]"..raidPetUnit)
 			table_insert(driver, "[vehicleui,nogroup:raid]"..partyPetUnit)
+		end
+
+		-- A solo player has no party1/raid1 token; bind the first Raid5 slot to player.
+		if (i == 1) then
+			table_insert(driver, "[solo]player")
 		end
 
 		-- Group type dependant units.
