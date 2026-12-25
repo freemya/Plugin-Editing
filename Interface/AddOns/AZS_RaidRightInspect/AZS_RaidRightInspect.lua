@@ -90,3 +90,37 @@ end)
 
 HookRaid5Buttons()
 HookRaid25Buttons()
+
+--==================================================
+-- 追加：为已有右键挂钩注册左右键抬起事件
+-- 只补充点击事件注册，不替换或删除上面的任何旧函数。
+-- 这样上面已经挂好的 OnClick 右键逻辑才能收到 RightButton。
+local function RegisterInspectMouseClicks()
+    -- 五人框架
+    for i = 1, 5 do
+        local button = _G["AzerothSurvivorsUnitFrameRaid5" .. i]
+        if button and button.RegisterForClicks then
+            button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        end
+    end
+
+    -- Raid25 框架：最多扫描 40 个位置，5/10/25 人均可用。
+    for i = 1, 40 do
+        local button = _G["AzerothSurvivorsRaid25UnitButton" .. i]
+        if button and button.RegisterForClicks then
+            button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+        end
+    end
+end
+
+local clickWatcher = CreateFrame("Frame")
+local clickElapsed = 0
+clickWatcher:SetScript("OnUpdate", function(self, delta)
+    clickElapsed = clickElapsed + delta
+    if clickElapsed >= 0.5 then
+        clickElapsed = 0
+        RegisterInspectMouseClicks()
+    end
+end)
+
+RegisterInspectMouseClicks()
