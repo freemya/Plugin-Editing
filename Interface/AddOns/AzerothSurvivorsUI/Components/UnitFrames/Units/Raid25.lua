@@ -367,6 +367,22 @@ local style = function(self, unit)
 
 	-- Apply common scripts and member values.
 	ns.UnitFrame.InitializeUnitFrame(self)
+
+	-- Raid25 header buttons are created dynamically by oUF. Hook each button
+	-- here so right-click inspection is available for raids larger than five.
+	self:HookScript("OnClick", function(button, mouseButton)
+		if (mouseButton ~= "RightButton") then return end
+		local inspectUnit = button.unit
+		if (not inspectUnit and button.GetAttribute) then
+			inspectUnit = button:GetAttribute("unit")
+		end
+		if (inspectUnit and UnitExists(inspectUnit) and not UnitIsUnit(inspectUnit, "player")) then
+			if (AZS_InspectUnit) then
+				AZS_InspectUnit(inspectUnit)
+			end
+		end
+	end)
+
 	ns.UnitFrames[self] = true -- add to global registry
 	Units[self] = true -- add to local registry
 
