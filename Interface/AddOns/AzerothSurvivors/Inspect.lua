@@ -1,4 +1,4 @@
--- Inspect-1.0v
+-- Inspect-1.1v
 -- The character window, in AzerothSurvivorsUI's look: the hero in 3D over the jewelry worn, in the
 -- cards' round rings. A click on a friend's party frame opens theirs (the jewelry AZSPEER says of
 -- them), the AZS_INSPECT key one's own (AZSGEAR), and a second click or key press closes it.
@@ -348,9 +348,6 @@ turn:SetTextColor(GRAY[1], GRAY[2], GRAY[3]);
 
 -- The stock pane taken from where it lives, and the place it goes back to.
 local borrowed;
--- InspectModelFrame is populated asynchronously after NotifyInspect; keep the requested unit
--- until INSPECT_READY confirms that its model can be displayed.
-local pendingInspectUnit;
 
 -- The hero between the doll's columns while they show (frame.doll), over the whole stage while not.
 local function FitPane()
@@ -1138,19 +1135,18 @@ function frame:Refresh()
 		end
 	else
 		self.modelUnit = unit;
-		pendingInspectUnit = unit;
 		if not InspectModelFrame and LoadAddOn then
 			LoadAddOn("Blizzard_InspectUI");
 		end
 		if InspectFrame then
 			InspectFrame.unit = unit;
 		end
-		local pane = Borrow("InspectModelFrame");
-		if pane then
-			pane:Show();
-		end
 		if NotifyInspect then
 			NotifyInspect(unit);
+		end
+		local pane = Borrow("InspectModelFrame");
+		if pane and pane.SetUnit then
+			pane:SetUnit(unit);
 		end
 	end
 
@@ -1215,7 +1211,6 @@ end
 frame:SetScript("OnHide", function(self)
 	self.watch = nil;
 	self.modelUnit = nil;
-	pendingInspectUnit = nil;
 	AZSInspect_Return();
 	if ClearInspectPlayer then
 		ClearInspectPlayer();
@@ -1311,27 +1306,9 @@ watcher:RegisterEvent("PLAYER_ENTERING_WORLD");
 watcher:RegisterEvent("PLAYER_LEAVING_WORLD");
 watcher:RegisterEvent("PARTY_MEMBERS_CHANGED");
 watcher:RegisterEvent("RAID_ROSTER_UPDATE");
-watcher:RegisterEvent("INSPECT_READY");
-watcher:SetScript("OnEvent", function(_, event, guid)
-	if event == "INSPECT_READY" then
-		local unit = pendingInspectUnit;
-		if not unit or not frame:IsShown() or frame.modelUnit ~= unit or not UnitExists(unit) then
-			return;
-		end
-		if guid and UnitGUID and UnitGUID(unit) ~= guid then
-			return;
-		end
-		local pane = borrowed or Borrow("InspectModelFrame");
-		if pane and pane.SetUnit then
-			pane:SetUnit(unit);
-			pane:Show();
-			pendingInspectUnit = nil;
-		end
-		return;
-	end
+watcher:SetScript("OnEvent", function(_, event)
 	if event == "PLAYER_LEAVING_WORLD" then
 		AZS_POWERS = nil;
-		pendingInspectUnit = nil;
 		return;
 	end
 	HookParty();
@@ -1350,4 +1327,4 @@ watcher:SetScript("OnUpdate", function(self, dt)
 		HookRaid();
 	end
 end);
--- Inspect-1.0v
+-- Inspect-1.1v
