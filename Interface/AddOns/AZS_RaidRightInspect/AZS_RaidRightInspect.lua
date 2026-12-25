@@ -1,6 +1,6 @@
 -- AZS 团队框架右键查看装备
--- Raid25 动态团队按钮已在游戏内验证：
--- OnClick 的第二个参数为 "RightButton"。
+-- Raid25：同时扫描全局按钮名称和框架实际子按钮。
+-- Raid5：保留原有挂钩方式，不修改其行为。
 
 local function GetInspectUnit(button)
     if not button then
@@ -33,13 +33,11 @@ local function HookInspectButton(button)
     end
 
     button:HookScript("OnClick", function(self, mouseButton)
-        -- 旧客户端中 OnClick 的第二个参数就是鼠标按键。
         if mouseButton ~= "RightButton" then
             return
         end
 
         local unit = GetInspectUnit(self)
-
         if unit and type(AZS_InspectUnit) == "function" then
             AZS_InspectUnit(unit)
         end
@@ -48,26 +46,41 @@ local function HookInspectButton(button)
     button.AZS_RaidInspectHooked = true
 end
 
-local function HookRaidButtons()
-    -- Raid25：动态团队框架，最多扫描 40 个单位按钮。
+local function HookRaid25Buttons()
+    -- 按全局名称扫描，兼容已验证过的按钮命名方式。
     for i = 1, 40 do
         HookInspectButton(_G["AzerothSurvivorsRaid25UnitButton" .. i])
     end
 
-    -- Raid5：独立的 5 人团队框架按钮。
+    -- 再扫描 Raid25 框架的实际子按钮，兼容人数变化时的动态创建。
+    local raid25 = _G["AzerothSurvivorsRaid25"]
+    if raid25 and raid25.GetChildren then
+        local children = { raid25:GetChildren() }
+        for i = 1, table.getn(children) do
+            HookInspectButton(children[i])
+        end
+    end
+end
+
+local function HookRaid5Buttons()
+    -- Raid5 原有逻辑保持不变。
     for i = 1, 5 do
         HookInspectButton(_G["AzerothSurvivorsUnitFrameRaid5" .. i])
     end
 end
 
--- 持续扫描，确保团队框架稍后创建的按钮也能挂接事件。
+local function HookRaidButtons()
+    HookRaid25Buttons()
+    HookRaid5Buttons()
+end
+
+-- 定期扫描，兼容团队人数变化后才创建的按钮。
 local watcher = CreateFrame("Frame")
 local elapsed = 0
 
 watcher:SetScript("OnUpdate", function(self, delta)
     elapsed = elapsed + delta
-
-    if elapsed >= 1 then
+    if elapsed >= 0.5 then
         elapsed = 0
         HookRaidButtons()
     end
