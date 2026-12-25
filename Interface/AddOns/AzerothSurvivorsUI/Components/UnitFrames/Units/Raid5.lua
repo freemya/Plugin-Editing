@@ -1,4 +1,4 @@
--- Raid5-1.0v
+-- Raid5-1.1v
 --[[
 
 	The MIT License (MIT)
@@ -1092,4 +1092,4 @@ RaidFrame5Mod.DelayedEnable = function(self)
 	self:Update()
 end
 
--- Raid5-1.0v
+-- Raid5-1.1v
