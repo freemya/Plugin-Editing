@@ -1,11 +1,16 @@
--- AZS 团队框架右键查看装备
--- Raid5 与 Raid25 使用完全独立的挂钩逻辑，互不共用标记。
+-- AZS_RaidRightInspect
+-- 五人框架优先；只有团队人数大于 5 人时才启用 Raid25 框架。
+
+local function GetRaidCount()
+    if type(GetNumRaidMembers) == "function" then
+        return GetNumRaidMembers() or 0
+    end
+    return 0
+end
 
 --==================================================
--- Raid5：五人框架
--- 单独绑定，使用独立标记，不依赖 Raid25 的函数或标记。
+-- 第一优先：五人框架（始终启用）
 --==================================================
-
 local function HookRaid5Buttons()
     if type(AZS_InspectUnit) ~= "function" then
         return
@@ -13,114 +18,94 @@ local function HookRaid5Buttons()
 
     for i = 1, 5 do
         local button = _G["AzerothSurvivorsUnitFrameRaid5" .. i]
+        if button then
+            if button.RegisterForClicks then
+                button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+            end
 
-        if button and button.HookScript and not button.AZS_Raid5InspectHooked then
-            button:HookScript("OnClick", function(self, mouseButton)
-                if mouseButton ~= "RightButton" then
-                    return
-                end
-
-                local unit = self.unit
-                if (not unit or unit == "") and self.GetAttribute then
-                    local ok, value = pcall(self.GetAttribute, self, "unit")
-                    if ok then
-                        unit = value
+            if button.HookScript and not button.AZS_Raid5InspectHooked then
+                button:HookScript("OnClick", function(self, mouseButton)
+                    if mouseButton ~= "RightButton" then
+                        return
                     end
-                end
 
-                if unit and type(AZS_InspectUnit) == "function" then
-                    AZS_InspectUnit(unit)
-                end
-            end)
+                    local unit = self.unit
+                    if (not unit or unit == "") and self.GetAttribute then
+                        local ok, value = pcall(self.GetAttribute, self, "unit")
+                        if ok then
+                            unit = value
+                        end
+                    end
 
-            button.AZS_Raid5InspectHooked = true
+                    if unit and type(AZS_InspectUnit) == "function" then
+                        AZS_InspectUnit(unit)
+                    end
+                end)
+                button.AZS_Raid5InspectHooked = true
+            end
         end
     end
 end
 
 --==================================================
--- Raid25：团队框架
--- 仅扫描 Raid25 按钮，不触碰 Raid5 按钮。
+-- 第二优先：Raid25 框架（团队人数大于 5 人才生效）
 --==================================================
-
 local function HookRaid25Buttons()
+    if GetRaidCount() <= 5 then
+        return
+    end
+
     if type(AZS_InspectUnit) ~= "function" then
         return
     end
 
     for i = 1, 40 do
         local button = _G["AzerothSurvivorsRaid25UnitButton" .. i]
+        if button then
+            if button.RegisterForClicks then
+                button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+            end
 
-        if button and button.HookScript and not button.AZS_Raid25InspectHooked then
-            button:HookScript("OnClick", function(self, mouseButton)
-                if mouseButton ~= "RightButton" then
-                    return
-                end
-
-                local unit = self.unit
-                if (not unit or unit == "") and self.GetAttribute then
-                    local ok, value = pcall(self.GetAttribute, self, "unit")
-                    if ok then
-                        unit = value
+            if button.HookScript and not button.AZS_Raid25InspectHooked then
+                button:HookScript("OnClick", function(self, mouseButton)
+                    if mouseButton ~= "RightButton" or GetRaidCount() <= 5 then
+                        return
                     end
-                end
 
-                if unit and type(AZS_InspectUnit) == "function" then
-                    AZS_InspectUnit(unit)
-                end
-            end)
+                    local unit = self.unit
+                    if (not unit or unit == "") and self.GetAttribute then
+                        local ok, value = pcall(self.GetAttribute, self, "unit")
+                        if ok then
+                            unit = value
+                        end
+                    end
 
-            button.AZS_Raid25InspectHooked = true
+                    if unit and type(AZS_InspectUnit) == "function" then
+                        AZS_InspectUnit(unit)
+                    end
+                end)
+                button.AZS_Raid25InspectHooked = true
+            end
         end
     end
 end
 
--- 定时分别扫描，兼容框架稍后创建及团队人数变化。
+-- 定时等待按钮创建；每次都先处理五人，再判断是否需要 Raid25。
 local watcher = CreateFrame("Frame")
 local elapsed = 0
-
 watcher:SetScript("OnUpdate", function(self, delta)
     elapsed = elapsed + delta
     if elapsed >= 0.5 then
         elapsed = 0
         HookRaid5Buttons()
-        HookRaid25Buttons()
+        if GetRaidCount() > 5 then
+            HookRaid25Buttons()
+        end
     end
 end)
 
+-- 插件载入时先立即尝试五人框架。
 HookRaid5Buttons()
-HookRaid25Buttons()
-
---==================================================
--- 追加：为已有右键挂钩注册左右键抬起事件
--- 只补充点击事件注册，不替换或删除上面的任何旧函数。
--- 这样上面已经挂好的 OnClick 右键逻辑才能收到 RightButton。
-local function RegisterInspectMouseClicks()
-    -- 五人框架
-    for i = 1, 5 do
-        local button = _G["AzerothSurvivorsUnitFrameRaid5" .. i]
-        if button and button.RegisterForClicks then
-            button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-        end
-    end
-
-    -- Raid25 框架：最多扫描 40 个位置，5/10/25 人均可用。
-    for i = 1, 40 do
-        local button = _G["AzerothSurvivorsRaid25UnitButton" .. i]
-        if button and button.RegisterForClicks then
-            button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-        end
-    end
+if GetRaidCount() > 5 then
+    HookRaid25Buttons()
 end
-
-local clickWatcher = CreateFrame("Frame")
-local clickElapsed = 0
-clickWatcher:SetScript("OnUpdate", function(self, delta)
-    clickElapsed = clickElapsed + delta
-    if clickElapsed >= 0.5 then
-        clickElapsed = 0
-        RegisterInspectMouseClicks()
-    end
-end)
-
-RegisterInspectMouseClicks()
