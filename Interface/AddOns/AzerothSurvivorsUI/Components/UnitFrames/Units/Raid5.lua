@@ -888,23 +888,6 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 		-- Spawn our unit button and parent it to our visibility driver.
 		local unitButton = ns.UnitFrame.Spawn(realUnit, ns.Prefix.."UnitFrame"..name..i)
 		unitButton:SetParent(self.frame.content)
-		-- The custom Raid5 buttons must explicitly accept right-button clicks.
-		unitButton:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-		-- AZS_RAID5_RIGHT_INSPECT_HOOK_V1
-		-- Keep equipment inspection working on the custom Raid5 buttons.
-		unitButton:HookScript("OnClick", function(button, mouseButton)
-			if (mouseButton ~= "RightButton") then return end
-			local inspectUnit = button.unit
-			if (not inspectUnit and button.GetAttribute) then
-				inspectUnit = button:GetAttribute("unit")
-			end
-			if (inspectUnit and UnitExists(inspectUnit) and not UnitIsUnit(inspectUnit, "player")) then
-				if (AZS_InspectUnit) then
-					AZS_InspectUnit(inspectUnit)
-				end
-			end
-		end)
-
 		-- Reference the unitbutton on our custom header frame.
 		self.frame.content:SetFrameRef("child"..i, unitButton)
 		self.frame.content:SetAttribute("child"..i, unitButton)
@@ -949,6 +932,20 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 	end
 
 	self:UpdateHeader()
+
+	-- Hook the finished Raid5 buttons after the secure header has created and
+	-- configured them. This mirrors the working in-game command.
+	for i = 1, 5 do
+		local button = _G[ns.Prefix.."UnitFrameRaid5"..i]
+		if button then
+			button:RegisterForClicks("LeftButtonUp", "RightButtonUp")
+			button:HookScript("OnClick", function(self, mouseButton)
+				if mouseButton == "RightButton" then
+					AZS_InspectUnit(self.unit)
+				end
+			end)
+		end
+	end
 
 	-- Sometimes when changing group leader, only the group leader is updated,
 	-- leaving other units with a lot of wrong information displayed.
