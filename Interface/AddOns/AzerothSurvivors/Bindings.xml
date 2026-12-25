@@ -1,0 +1,74 @@
+<Bindings>
+	<Binding name="AZS_OPENLEVELS" header="AZS">
+		AZS_OpenLevels();
+	</Binding>
+	<Binding name="AZS_INSPECT">
+		AZS_ToggleInspect();
+	</Binding>
+	<Binding name="AZS_FRIENDS">
+		AZS_ToggleFriends();
+	</Binding>
+	<Binding name="AZS_EMOTEWHEEL">
+		AZS_ToggleEmoteWheel();
+	</Binding>
+	<Binding name="AZS_PING" runOnUp="true">
+		AZS_PingKey(keystate);
+	</Binding>
+	<Binding name="AZS_PUSHTOTALK" runOnUp="true">
+		AZS_PushToTalk(keystate);
+	</Binding>
+	<Binding name="AZS_VOICEMUTE">
+		AZS_ToggleVoiceMute();
+	</Binding>
+	<Binding name="AZS_EDITMODE">
+		AZS_ToggleEditMode();
+	</Binding>
+	<Binding name="AZS_PICKUP">
+		AZS_PickUpNearest();
+	</Binding>
+	<Binding name="AZS_PROVING">
+		AZS_ToggleProving();
+	</Binding>
+	<Binding name="AZS_DASH">
+		AZS_Dash();
+	</Binding>
+	<Binding name="AZS_SET">
+		AZS_SetKey();
+	</Binding>
+	<Binding name="AZS_TRINKET">
+		AZS_TrinketKey();
+	</Binding>
+	<Binding name="AZS_MOUNT">
+		AZS_Mount();
+	</Binding>
+	<Binding name="AZS_SPECTATE_PREV">
+		AZS_SpectatePrev();
+	</Binding>
+	<Binding name="AZS_SPECTATE_NEXT">
+		AZS_SpectateNext();
+	</Binding>
+	<Binding name="AZS_CARD1" header="AZSCARDS">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+	<Binding name="AZS_CARD2">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+	<Binding name="AZS_CARD3">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+	<Binding name="AZS_CARD4">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+	<Binding name="AZS_CARD_SKIP">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+	<Binding name="AZS_CARD_REROLL">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+	<Binding name="AZS_CARD_BANISH">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+	<Binding name="AZS_CARD_LATER">
+		-- The cards read this binding themselves (Controller.lua).
+	</Binding>
+</Bindings>

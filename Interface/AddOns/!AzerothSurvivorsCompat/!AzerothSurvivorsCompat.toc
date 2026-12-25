@@ -1,0 +1,7 @@
+## Interface: 30300
+## Title: !AzerothSurvivorsCompat
+## Notes: Modern Classic API on the 3.3.5a client, for AzerothSurvivorsUI, and the 1.12 API for 1.12 addons.
+## Author: Azeroth Survivors WotLK
+Compat.lua
+# After Compat.lua: its script wrappers sit under Legacy.lua's, so a 1.12 caller meets Legacy.lua's first.
+Legacy.lua

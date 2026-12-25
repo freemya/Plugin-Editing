@@ -1,0 +1,7 @@
+## Interface: 11200
+## Title: AZS Raid Right Inspect
+## Notes: 团队框架右键查看装备
+## Version: 1.0
+## Dependencies: AzerothSurvivors
+
+AZS_RaidRightInspect.lua

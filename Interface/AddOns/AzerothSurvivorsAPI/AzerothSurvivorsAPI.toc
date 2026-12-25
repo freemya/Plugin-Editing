@@ -1,0 +1,13 @@
+## Interface: 30300
+## Title: Azeroth Survivors API
+## Notes: The run for third-party addons (AZS_GetPhase, AZS_GetMeter, AZS_SetHudShown...).
+## Author: Azeroth Survivors WotLK
+## Dependencies: AzerothSurvivors
+## SavedVariables: AZS_API_HUD
+# CombatText.lua first: its combat log frame must see each hit before Shims.lua fires the 1.12 chat line for it.
+CombatText.lua
+Shims.lua
+Api.lua
+Hud.lua
+Meter.lua
+Anchors.lua
