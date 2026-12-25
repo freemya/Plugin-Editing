@@ -887,6 +887,8 @@ RaidFrame5Mod.CreateUnitFrames = function(self)
 		-- Spawn our unit button and parent it to our visibility driver.
 		local unitButton = ns.UnitFrame.Spawn(realUnit, ns.Prefix.."UnitFrame"..name..i)
 		unitButton:SetParent(self.frame.content)
+		-- The custom Raid5 buttons must explicitly accept right-button clicks.
+		unitButton:RegisterForClicks("LeftButtonUp", "RightButtonUp")
 		-- AZS_RAID5_RIGHT_INSPECT_HOOK_V1
 		-- Keep equipment inspection working on the custom Raid5 buttons.
 		unitButton:HookScript("OnClick", function(button, mouseButton)
