@@ -1,4 +1,4 @@
--- FSStack335-1.3v
+-- FSStack335-1.4v
 -- Compact cursor-following Frame Stack inspector for WoW 3.3.5a (30300).
 
 local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0 }
@@ -63,7 +63,7 @@ local panel = CreateFrame("Frame", "FSStack335Panel", UIParent)
 panel:SetWidth(330)
 panel:SetHeight(156)
 panel:SetFrameStrata("TOOLTIP")
-panel:EnableMouse(false)
+panel:EnableMouse(true)
 panel:Hide()
 panel:SetBackdrop({
     bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
@@ -145,7 +145,22 @@ close:SetScript("OnClick", function() copyWindow:Hide() end)
 FSStack335CopyEdit = edit
 FSStack335CopyWindow = copyWindow
 
+local function CursorNearPanel()
+    local scale = UIParent:GetEffectiveScale()
+    if not scale or scale == 0 then scale = 1 end
+    local x, y = GetCursorPosition()
+    x, y = x / scale, y / scale
+    local left, right = panel:GetLeft(), panel:GetRight()
+    local bottom, top = panel:GetBottom(), panel:GetTop()
+    if not left or not right or not bottom or not top then return false end
+    -- Freeze the panel as the cursor approaches, so its buttons can be reached.
+    local margin = 42
+    return x >= left - margin and x <= right + margin
+       and y >= bottom - margin and y <= top + margin
+end
+
 local function UpdatePosition()
+    if CursorNearPanel() then return end
     local scale = UIParent:GetEffectiveScale()
     if not scale or scale == 0 then scale = 1 end
     local x, y = GetCursorPosition()
@@ -153,22 +168,14 @@ local function UpdatePosition()
     local sw, sh = UIParent:GetWidth(), UIParent:GetHeight()
     local pw, ph = panel:GetWidth(), panel:GetHeight()
     local px, py = x + 18, y + 18
-    if px + pw > sw then
-        panel:ClearAllPoints()
-        panel:SetPoint("BOTTOMRIGHT", UIParent, "BOTTOMLEFT", x - 18, py)
-    else
-        panel:ClearAllPoints()
-        panel:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", px, py)
-    end
-    if py + ph > sh then
-        local point, relative, relativePoint, ox = panel:GetPoint(1)
-        panel:ClearAllPoints()
-        if px + pw > sw then
-            panel:SetPoint("TOPRIGHT", UIParent, "BOTTOMLEFT", x - 18, y - 18)
-        else
-            panel:SetPoint("TOPLEFT", UIParent, "BOTTOMLEFT", x + 18, y - 18)
-        end
-    end
+
+    if px + pw > sw then px = x - pw - 18 end
+    if py + ph > sh then py = y - ph - 18 end
+    if py < 0 then py = 0 end
+    if px < 0 then px = 0 end
+
+    panel:ClearAllPoints()
+    panel:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", px, py)
 end
 
 panel:SetScript("OnUpdate", function(self, elapsed)
@@ -224,4 +231,4 @@ SlashCmdList["FSSTACK335"] = function(msg)
 end
 
 DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 1.0|r 已加载。输入 /fstack 开关。")
--- FSStack335-1.3v
+-- FSStack335-1.4v
