@@ -1,4 +1,4 @@
--- FSStack335-1.0v
+-- FSStack335-1.1v
 -- Compact cursor-following Frame Stack inspector for WoW 3.3.5a (30300).
 
 local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0 }
@@ -66,8 +66,8 @@ panel:SetFrameStrata("TOOLTIP")
 panel:EnableMouse(false)
 panel:Hide()
 panel:SetBackdrop({
-    bgFile = "Interface\\\\"Tooltips\\\\"UI-Tooltip-Background",
-    edgeFile = "Interface\\\\"Tooltips\\\\"UI-Tooltip-Border",
+    bgFile = "Interface\\"Tooltips\\"UI-Tooltip-Background",
+    edgeFile = "Interface\\"Tooltips\\"UI-Tooltip-Border",
     tile = true, tileSize = 16, edgeSize = 12,
     insets = { left = 3, right = 3, top = 3, bottom = 3 }
 })
@@ -78,7 +78,7 @@ title:SetPoint("TOPLEFT", panel, "TOPLEFT", 9, -7)
 title:SetText("|cffffd200Frame Stack|r")
 
 local text = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-text:SetFont("Fonts\\\\"FRIZQT__.TTF", 9)
+text:SetFont("Fonts\\"FRIZQT__.TTF", 9)
 text:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -5)
 text:SetWidth(312)
 text:SetJustifyH("LEFT")
@@ -104,8 +104,8 @@ copyWindow:SetHeight(300)
 copyWindow:SetPoint("CENTER", UIParent, "CENTER", 0, 0)
 copyWindow:SetFrameStrata("DIALOG")
 copyWindow:SetBackdrop({
-    bgFile = "Interface\\\\"DialogFrame\\\\"UI-DialogBox-Background",
-    edgeFile = "Interface\\\\"DialogFrame\\\\"UI-DialogBox-Border",
+    bgFile = "Interface\\"DialogFrame\\"UI-DialogBox-Background",
+    edgeFile = "Interface\\"DialogFrame\\"UI-DialogBox-Border",
     tile = true, tileSize = 32, edgeSize = 32,
     insets = { left = 11, right = 12, top = 12, bottom = 11 }
 })
@@ -127,7 +127,7 @@ scroll:SetPoint("BOTTOMRIGHT", copyWindow, "BOTTOMRIGHT", -38, 45)
 local edit = CreateFrame("EditBox", "FSStack335CopyEdit", copyWindow)
 edit:SetMultiLine(true)
 edit:SetAutoFocus(false)
-edit:SetFont("Fonts\\\\"FRIZQT__.TTF", 11)
+edit:SetFont("Fonts\\"FRIZQT__.TTF", 11)
 edit:SetWidth(440)
 edit:SetHeight(240)
 edit:SetTextInsets(4, 4, 4, 4)
@@ -224,4 +224,4 @@ SlashCmdList["FSSTACK335"] = function(msg)
 end
 
 DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 1.0|r 已加载。输入 /fstack 开关。")
--- FSStack335-1.0v
+-- FSStack335-1.1v
