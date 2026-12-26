@@ -1,4 +1,4 @@
--- FSStack335-1.1v
+-- FSStack335-1.2v
 -- Compact cursor-following Frame Stack inspector for WoW 3.3.5a (30300).
 
 local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0 }
@@ -66,8 +66,8 @@ panel:SetFrameStrata("TOOLTIP")
 panel:EnableMouse(false)
 panel:Hide()
 panel:SetBackdrop({
-    bgFile = "Interface\\"Tooltips\\"UI-Tooltip-Background",
-    edgeFile = "Interface\\"Tooltips\\"UI-Tooltip-Border",
+    bgFile = "Interface\\Tooltips\\UI-Tooltip-Background",
+    edgeFile = "Interface\\Tooltips\\UI-Tooltip-Border",
     tile = true, tileSize = 16, edgeSize = 12,
     insets = { left = 3, right = 3, top = 3, bottom = 3 }
 })
@@ -224,4 +224,4 @@ SlashCmdList["FSSTACK335"] = function(msg)
 end
 
 DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 1.0|r 已加载。输入 /fstack 开关。")
--- FSStack335-1.1v
+-- FSStack335-1.2v
