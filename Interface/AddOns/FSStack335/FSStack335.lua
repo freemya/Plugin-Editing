@@ -1,4 +1,4 @@
--- FSStack335-1.4v
+-- FSStack335-1.5v
 -- Compact cursor-following Frame Stack inspector for WoW 3.3.5a (30300).
 
 local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0 }
@@ -26,19 +26,42 @@ local function IsOurFrame(obj)
     return false
 end
 
+local function FrameLabel(obj)
+    if not obj then return "<nil>" end
+    local name = Call(obj, "GetName")
+    local kind = Call(obj, "GetObjectType") or "Frame"
+    if name and name ~= "" then return name end
+    local id = Call(obj, "GetID")
+    if id ~= nil and id ~= 0 then
+        return "<" .. tostring(kind) .. "#" .. tostring(id) .. ">"
+    end
+    return "<unnamed " .. tostring(kind) .. ">"
+end
+
+local function BuildPath(frame)
+    local parts, p, depth = {}, frame, 0
+    while p and depth < 24 do
+        table.insert(parts, 1, FrameLabel(p))
+        p = Call(p, "GetParent")
+        depth = depth + 1
+    end
+    return table.concat(parts, " > ")
+end
+
 local function BuildReport(frame)
     if not frame then return "No frame under cursor." end
     local out = {}
     local function add(s) table.insert(out, s) end
-    add("Frame: " .. Name(frame))
+    add("|cffffd200Frame:|r " .. FrameLabel(frame))
+    add("|cffffd200Path:|r " .. BuildPath(frame))
     add("Type: " .. tostring(Call(frame, "GetObjectType") or "Unknown"))
     local parent = Call(frame, "GetParent")
-    add("Parent: " .. (parent and Name(parent) or "<none>"))
+    add("Parent: " .. (parent and FrameLabel(parent) or "<none>"))
     local w, h = Call(frame, "GetWidth"), Call(frame, "GetHeight")
     if w and h then add(string.format("Size: %.1f x %.1f", w, h)) end
     local strata, level = Call(frame, "GetFrameStrata"), Call(frame, "GetFrameLevel")
     if strata then add("Strata: " .. tostring(strata)) end
-    if level then add("Level: " .. tostring(level)) end
+    if level then add("FrameLevel: " .. tostring(level)) end
     local left, bottom, right, top = Call(frame, "GetLeft"), Call(frame, "GetBottom"), Call(frame, "GetRight"), Call(frame, "GetTop")
     if left and bottom and right and top then
         add(string.format("Rect: %.1f, %.1f - %.1f, %.1f", left, bottom, right, top))
@@ -49,10 +72,10 @@ local function BuildReport(frame)
     if children ~= nil then add("Children: " .. tostring(children)) end
     if regions ~= nil then add("Regions: " .. tostring(regions)) end
 
-    add("Parent chain:")
+    add("|cffffd200Parent hierarchy:|r")
     local p, depth = frame, 0
-    while p and depth < 8 do
-        add("  " .. string.rep(" ", depth) .. Name(p) .. " [" .. tostring(Call(p, "GetObjectType") or "?") .. "]")
+    while p and depth < 24 do
+        add(string.rep("  ", depth) .. FrameLabel(p) .. " [" .. tostring(Call(p, "GetObjectType") or "Frame") .. "]")
         p = Call(p, "GetParent")
         depth = depth + 1
     end
@@ -60,8 +83,8 @@ local function BuildReport(frame)
 end
 
 local panel = CreateFrame("Frame", "FSStack335Panel", UIParent)
-panel:SetWidth(330)
-panel:SetHeight(156)
+panel:SetWidth(410)
+panel:SetHeight(248)
 panel:SetFrameStrata("TOOLTIP")
 panel:EnableMouse(true)
 panel:Hide()
@@ -71,7 +94,8 @@ panel:SetBackdrop({
     tile = true, tileSize = 16, edgeSize = 12,
     insets = { left = 3, right = 3, top = 3, bottom = 3 }
 })
-panel:SetBackdropColor(0.02, 0.02, 0.02, 0.94)
+panel:SetBackdropColor(0.015, 0.015, 0.02, 0.96)
+panel:SetBackdropBorderColor(0.45, 0.45, 0.5, 1)
 
 local title = panel:CreateFontString(nil, "OVERLAY", "GameFontNormalSmall")
 title:SetPoint("TOPLEFT", panel, "TOPLEFT", 9, -7)
@@ -80,7 +104,7 @@ title:SetText("|cffffd200Frame Stack|r")
 local text = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 text:SetFont("Fonts\\FRIZQT__.TTF", 9)
 text:SetPoint("TOPLEFT", title, "BOTTOMLEFT", 0, -5)
-text:SetWidth(312)
+text:SetWidth(390)
 text:SetJustifyH("LEFT")
 text:SetJustifyV("TOP")
 text:SetText("Move the mouse over a UI element.")
@@ -231,4 +255,4 @@ SlashCmdList["FSSTACK335"] = function(msg)
 end
 
 DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 1.0|r 已加载。输入 /fstack 开关。")
--- FSStack335-1.4v
+-- FSStack335-1.5v
