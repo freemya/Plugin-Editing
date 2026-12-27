@@ -1,4 +1,4 @@
--- FSStack335-2.3v
+-- FSStack335-2.4v
 -- Lightweight Frame Stack inspector for WoW 3.3.5a (Build 12340).
 
 local FS = {
@@ -433,5 +433,5 @@ SlashCmdList["FSSTACK335"] = function(msg)
     end
 end
 
-DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.3|r loaded. Type /fstack.")
--- FSStack335-2.2v
+DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.4|r loaded. Type /fstack.")
+-- FSStack335-2.4v
