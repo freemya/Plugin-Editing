@@ -1,9 +1,9 @@
--- FSStack335-1.6v
+-- FSStack335-1.7v
 -- Classic Frame Stack-style inspector for WoW 3.3.5a (30300).
 
 local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0, rows = {} }
 local STRATA = {
-    "TOOLTIP", "FULLSCREEN_DIALOG", "DIALOG", "HIGH",
+    "TOOLTIP", "FULLSCREEN_DIALOG", "DIALOG", "FULLSCREEN", "HIGH",
     "MEDIUM", "LOW", "BACKGROUND"
 }
 local STRATA_RANK = {}
@@ -87,7 +87,7 @@ end
 
 local panel = CreateFrame("Frame", "FSStack335Panel", UIParent)
 panel:SetWidth(440)
-panel:SetHeight(570)
+panel:SetHeight(440)
 panel:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 8, -80)
 panel:SetFrameStrata("TOOLTIP")
 panel:EnableMouse(true)
@@ -241,7 +241,7 @@ end
 
 local details = CreateFrame("Frame", "FSStack335Details", UIParent)
 details:SetWidth(440)
-details:SetHeight(200)
+details:SetHeight(180)
 details:SetPoint("TOPLEFT", panel, "BOTTOMLEFT", 0, -5)
 details:SetFrameStrata("TOOLTIP")
 details:SetBackdrop({
