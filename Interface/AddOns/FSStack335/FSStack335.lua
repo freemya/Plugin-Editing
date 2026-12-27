@@ -1,94 +1,101 @@
--- FSStack335-2.0v
--- Classic Frame Stack-style inspector for WoW 3.3.5a (30300).
+-- FSStack335-2.1v
+-- Lightweight Frame Stack inspector for WoW 3.3.5a (Build 12340).
 
-local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0, rows = {} }
+local FS = {
+    enabled = false,
+    pinned = nil,
+    target = nil,
+    elapsed = 0,
+    lastFocus = nil,
+    rows = {},
+    rowCount = 0,
+}
 local STRATA = {
-    "TOOLTIP", "FULLSCREEN_DIALOG", "DIALOG", "FULLSCREEN", "HIGH",
-    "MEDIUM", "LOW", "BACKGROUND"
+    "TOOLTIP", "FULLSCREEN_DIALOG", "DIALOG", "FULLSCREEN",
+    "HIGH", "MEDIUM", "LOW", "BACKGROUND",
 }
 local STRATA_RANK = {}
 for i, name in ipairs(STRATA) do STRATA_RANK[name] = i end
 
-local function Call(obj, method, ...)
+local function Safe(obj, method, ...)
     if not obj or type(obj[method]) ~= "function" then return nil end
     local ok, a, b, c, d, e = pcall(obj[method], obj, ...)
     if ok then return a, b, c, d, e end
     return nil
 end
 
-local function FrameLabel(obj)
-    if not obj then return "<nil>" end
-    local name = Call(obj, "GetName")
-    local kind = Call(obj, "GetObjectType") or "Frame"
-    if name and name ~= "" then return name end
-    local id = Call(obj, "GetID")
-    if id and id ~= 0 then return "<" .. tostring(kind) .. "#" .. tostring(id) .. ">" end
-    return "<unnamed " .. tostring(kind) .. ">"
-end
-
 local function IsOurs(frame)
     local p, depth = frame, 0
     while p and depth < 12 do
-        local n = Call(p, "GetName") or ""
-        if string.find(n, "^FSStack335") then return true end
-        p = Call(p, "GetParent")
+        local name = Safe(p, "GetName") or ""
+        if string.find(name, "^FSStack335") then return true end
+        p = Safe(p, "GetParent")
         depth = depth + 1
     end
     return false
 end
 
+local function Label(frame)
+    if not frame then return "<nil>" end
+    local name = Safe(frame, "GetName")
+    if name and name ~= "" then return name end
+    local kind = Safe(frame, "GetObjectType") or "Frame"
+    local id = Safe(frame, "GetID")
+    if id and id ~= 0 then return "<" .. kind .. "#" .. id .. ">" end
+    return "<unnamed " .. kind .. ">"
+end
+
 local function BuildPath(frame)
     local parts, p, depth = {}, frame, 0
     while p and depth < 30 do
-        table.insert(parts, 1, FrameLabel(p))
-        p = Call(p, "GetParent")
+        table.insert(parts, 1, Label(p))
+        p = Safe(p, "GetParent")
         depth = depth + 1
     end
     return table.concat(parts, " > ")
 end
 
 local function BuildAnchors(frame)
-    local out = {}
-    local count = Call(frame, "GetNumPoints") or 0
+    local lines = {}
+    local count = Safe(frame, "GetNumPoints") or 0
     for i = 1, count do
-        local point, relative, relativePoint, x, y = Call(frame, "GetPoint", i)
+        local point, relative, relativePoint, x, y = Safe(frame, "GetPoint", i)
         if point then
-            table.insert(out, string.format("%s -> %s (%s)  %.1f, %.1f",
-                tostring(point), FrameLabel(relative), tostring(relativePoint or "?"),
-                tonumber(x) or 0, tonumber(y) or 0))
+            lines[#lines + 1] = string.format("%s -> %s (%s) %.1f, %.1f",
+                tostring(point), Label(relative), tostring(relativePoint or "?"),
+                tonumber(x) or 0, tonumber(y) or 0)
         end
     end
-    if #out == 0 then return "No anchors reported." end
-    return table.concat(out, "\n")
+    if #lines == 0 then return "No anchors reported." end
+    return table.concat(lines, "\n")
 end
 
 local function BuildDetails(frame)
-    if not frame then return "Move the cursor over a UI element." end
+    if not frame then return "No frame selected." end
     local out = {}
-    local function add(s) table.insert(out, s) end
-    add("|cffffd200FRAME|r  " .. FrameLabel(frame))
-    add("|cff66ccffPATH|r  " .. BuildPath(frame))
-    add("Type: " .. tostring(Call(frame, "GetObjectType") or "Unknown"))
-    add("Parent: " .. FrameLabel(Call(frame, "GetParent")))
-    local w, h = Call(frame, "GetWidth"), Call(frame, "GetHeight")
+    local function add(value) out[#out + 1] = value end
+    add("FRAME: " .. Label(frame))
+    add("PATH: " .. BuildPath(frame))
+    add("Type: " .. tostring(Safe(frame, "GetObjectType") or "Unknown"))
+    add("Parent: " .. Label(Safe(frame, "GetParent")))
+    local w, h = Safe(frame, "GetWidth"), Safe(frame, "GetHeight")
     if w and h then add(string.format("Size: %.1f x %.1f", w, h)) end
-    add("Strata / Level: " .. tostring(Call(frame, "GetFrameStrata") or "?")
-        .. " / " .. tostring(Call(frame, "GetFrameLevel") or "?"))
-    local id = Call(frame, "GetID")
+    add("Strata / Level: " .. tostring(Safe(frame, "GetFrameStrata") or "?")
+        .. " / " .. tostring(Safe(frame, "GetFrameLevel") or "?"))
+    local id = Safe(frame, "GetID")
     if id ~= nil then add("ID: " .. tostring(id)) end
-    local children, regions = Call(frame, "GetNumChildren"), Call(frame, "GetNumRegions")
+    local children, regions = Safe(frame, "GetNumChildren"), Safe(frame, "GetNumRegions")
     if children ~= nil then add("Children: " .. tostring(children)) end
     if regions ~= nil then add("Regions: " .. tostring(regions)) end
-    add("|cffffd200ANCHORS|r")
+    add("ANCHORS:")
     add(BuildAnchors(frame))
-    add("|cffffd200SOURCE|r  Not exposed by the 3.3.5a client API.")
+    add("SOURCE: Not exposed by the WoW 3.3.5a client API.")
     return table.concat(out, "\n")
 end
 
 local panel = CreateFrame("Frame", "FSStack335Panel", UIParent)
-panel:SetWidth(440)
-panel:SetHeight(440)
-panel:SetPoint("TOPLEFT", UIParent, "TOPLEFT", 8, -80)
+panel:SetWidth(380)
+panel:SetHeight(390)
 panel:SetFrameStrata("TOOLTIP")
 panel:EnableMouse(true)
 panel:Hide()
@@ -96,10 +103,10 @@ panel:SetBackdrop({
     bgFile = "Interface\\\\" .. "Tooltips\\\\" .. "UI-Tooltip-Background",
     edgeFile = "Interface\\\\" .. "Tooltips\\\\" .. "UI-Tooltip-Border",
     tile = true, tileSize = 16, edgeSize = 12,
-    insets = { left = 3, right = 3, top = 3, bottom = 3 }
+    insets = { left = 3, right = 3, top = 3, bottom = 3 },
 })
-panel:SetBackdropColor(0.015, 0.02, 0.035, 0.88)
-panel:SetBackdropBorderColor(0.25, 0.38, 0.58, 0.95)
+panel:SetBackdropColor(0.015, 0.02, 0.035, 0.90)
+panel:SetBackdropBorderColor(0.25, 0.42, 0.68, 0.95)
 
 local header = panel:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 header:SetPoint("TOPLEFT", panel, "TOPLEFT", 12, -10)
@@ -107,150 +114,112 @@ header:SetText("|cffffffffFrame Stack|r  |cff888888/ fstack|r")
 
 local status = panel:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
 status:SetPoint("TOPLEFT", header, "BOTTOMLEFT", 0, -5)
-status:SetWidth(414)
+status:SetWidth(350)
 status:SetJustifyH("LEFT")
 status:SetText("Move the cursor over a UI element.")
 
 local scroll = CreateFrame("ScrollFrame", "FSStack335ListScroll", panel)
 scroll:SetPoint("TOPLEFT", panel, "TOPLEFT", 10, -48)
-scroll:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -28, 43)
+scroll:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -28, 40)
 local content = CreateFrame("Frame", "FSStack335ListContent", scroll)
-content:SetWidth(400)
+content:SetWidth(335)
 content:SetHeight(1)
 scroll:SetScrollChild(content)
 
-local function ClearRows()
-    for _, row in ipairs(FS.rows) do row:Hide() end
-    FS.rows = {}
-end
-
-local function AddLine(y, value, color, indent, size)
+local function MakeRow(index)
     local row = CreateFrame("Button", nil, content)
     row:SetHeight(16)
-    row:SetPoint("TOPLEFT", content, "TOPLEFT", indent or 0, -y)
-    row:SetWidth(400)
+    row:SetWidth(335)
     local fs = row:CreateFontString(nil, "OVERLAY")
-    fs:SetFont("Fonts\\\\" .. "FRIZQT__.TTF", size or 10)
+    fs:SetFont("Fonts\\\\" .. "FRIZQT__.TTF", 10)
     fs:SetPoint("LEFT", row, "LEFT", 2, 0)
-    fs:SetWidth(394 - (indent or 0))
+    fs:SetWidth(330)
     fs:SetJustifyH("LEFT")
-    fs:SetText(color .. value .. "|r")
-    row:SetScript("OnClick", function()
-        if row.frameRef then
-            FS.pinned = row.frameRef
-            FS.target = row.frameRef
+    row.text = fs
+    row:SetScript("OnClick", function(self)
+        if self.frameRef then
+            FS.pinned = self.frameRef
+            FS.target = self.frameRef
+            FS.lastFocus = nil
+            status:SetText("|cffaaaaaaPinned:|r |cffffffff" .. Label(self.frameRef) .. "|r")
         end
     end)
-    row.frameRef = nil
-    table.insert(FS.rows, row)
+    FS.rows[index] = row
     return row
 end
 
-local function CursorPosition()
-    local scale = UIParent:GetEffectiveScale()
-    if not scale or scale == 0 then scale = 1 end
-    local x, y = GetCursorPosition()
-    return x / scale, y / scale
+local function PutRow(index, y, text, color, indent, frame, selectable)
+    local row = FS.rows[index] or MakeRow(index)
+    row:ClearAllPoints()
+    row:SetPoint("TOPLEFT", content, "TOPLEFT", indent or 0, -y)
+    row.text:SetText(color .. text .. "|r")
+    row.frameRef = frame
+    if selectable then row:Enable() else row:Disable() end
+    row:Show()
 end
 
-local function UnderCursor(frame, x, y)
-    if not frame or not Call(frame, "IsVisible") then return false end
-    local l, b, w, h = Call(frame, "GetLeft"), Call(frame, "GetBottom"),
-        Call(frame, "GetWidth"), Call(frame, "GetHeight")
-    if not l or not b or not w or not h or w <= 0 or h <= 0 then return false end
-    return x >= l and x <= l + w and y >= b and y <= b + h
+local function HideUnusedRows(count)
+    for i = count + 1, FS.rowCount do
+        if FS.rows[i] then FS.rows[i]:Hide() end
+    end
+    FS.rowCount = count
 end
 
-local function CollectStack()
-    local x, y = CursorPosition()
-    local found, seen = {}, {}
-    if type(EnumerateFrames) == "function" then
-        local frame = EnumerateFrames()
-        local guard = 0
-        while frame and guard < 12000 do
-            guard = guard + 1
-            if not seen[frame] then
-                seen[frame] = true
-                if not IsOurs(frame) and UnderCursor(frame, x, y) then
-                    table.insert(found, frame)
-                end
+local function GetStack(focus)
+    local stack, seen = {}, {}
+    local frame, depth = focus, 0
+    -- Only walk the mouse-focus frame's parent chain; never enumerate every UI frame.
+    while frame and depth < 40 do
+        if not seen[frame] and not IsOurs(frame) then
+            seen[frame] = true
+            if Safe(frame, "IsVisible") then
+                stack[#stack + 1] = frame
             end
-            frame = EnumerateFrames(frame)
         end
+        frame = Safe(frame, "GetParent")
+        depth = depth + 1
     end
-    if #found == 0 then
-        local focus = GetMouseFocus and GetMouseFocus() or nil
-        if focus and not IsOurs(focus) then table.insert(found, focus) end
-    end
-    table.sort(found, function(a, b)
-        local sa, sb = Call(a, "GetFrameStrata") or "MEDIUM", Call(b, "GetFrameStrata") or "MEDIUM"
-        local ra, rb = STRATA_RANK[sa] or 99, STRATA_RANK[sb] or 99
-        if ra ~= rb then return ra < rb end
-        local la, lb = Call(a, "GetFrameLevel") or 0, Call(b, "GetFrameLevel") or 0
-        if la ~= lb then return la > lb end
-        return tostring(FrameLabel(a)) < tostring(FrameLabel(b))
+    table.sort(stack, function(a, b)
+        local sa = STRATA_RANK[Safe(a, "GetFrameStrata") or "MEDIUM"] or 99
+        local sb = STRATA_RANK[Safe(b, "GetFrameStrata") or "MEDIUM"] or 99
+        if sa ~= sb then return sa < sb end
+        return (Safe(a, "GetFrameLevel") or 0) > (Safe(b, "GetFrameLevel") or 0)
     end)
-    return found
-end
-
-local function RenderStack()
-    local stack = CollectStack()
-    ClearRows()
-    local y = 0
-    local groups = {}
-    for _, frame in ipairs(stack) do
-        local strata = Call(frame, "GetFrameStrata") or "MEDIUM"
-        groups[strata] = groups[strata] or {}
-        table.insert(groups[strata], frame)
-    end
-    for _, strata in ipairs(STRATA) do
-        local frames = groups[strata]
-        if frames and #frames > 0 then
-            local titleRow = AddLine(y, strata, "|cffffffff", 0, 10)
-            titleRow:Disable()
-            y = y + 17
-            for _, frame in ipairs(frames) do
-                local level = Call(frame, "GetFrameLevel") or 0
-                local line = string.format("%02d  %s", level, FrameLabel(frame))
-                local row = AddLine(y, line, "|cff66bfff", 13, 10)
-                row.frameRef = frame
-                if frame == FS.target then
-                    local highlight = row:CreateTexture(nil, "BACKGROUND")
-                    highlight:SetAllPoints(row)
-                    highlight:SetTexture(0.15, 0.28, 0.48, 0.42)
-                end
-                y = y + 16
-            end
-            y = y + 4
-        end
-    end
-    if y == 0 then
-        local row = AddLine(0, "No frames found under cursor.", "|cffaaaaaa", 0, 10)
-        row:Disable()
-        y = 18
-    end
-    content:SetHeight(y + 4)
-    local focus = FS.pinned or FS.target
-    if focus then
-        status:SetText("|cffaaaaaaSelected:|r |cffffffff" .. FrameLabel(focus) .. "|r  |cff888888(click a row to pin)|r")
-    else
-        status:SetText("|cffaaaaaaFrames under cursor:|r " .. tostring(#stack))
-    end
     return stack
 end
 
-local copy = CreateFrame("Button", "FSStack335CopyButton", panel, "UIPanelButtonTemplate")
-copy:SetWidth(64)
-copy:SetHeight(20)
-copy:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -8, 9)
-copy:SetText("复制")
-copy:SetScript("OnClick", function()
-    local report = BuildDetails(FS.pinned or FS.target)
-    FSStack335CopyEdit:SetText(report)
-    FSStack335CopyWindow:Show()
-    FSStack335CopyEdit:SetFocus()
-    FSStack335CopyEdit:HighlightText()
-end)
+local function Render(focus)
+    local stack = GetStack(focus)
+    local y, index = 0, 0
+    local activeStrata
+    for _, frame in ipairs(stack) do
+        local strata = Safe(frame, "GetFrameStrata") or "MEDIUM"
+        if strata ~= activeStrata then
+            activeStrata = strata
+            index = index + 1
+            PutRow(index, y, strata, "|cffffffff", 0, nil, false)
+            y = y + 17
+        end
+        index = index + 1
+        local level = Safe(frame, "GetFrameLevel") or 0
+        PutRow(index, y, string.format("%02d  %s", level, Label(frame)),
+            "|cff66bfff", 12, frame, true)
+        y = y + 16
+    end
+    if index == 0 then
+        index = 1
+        PutRow(index, 0, "No frames found under cursor.", "|cffaaaaaa", 0, nil, false)
+        y = 18
+    end
+    HideUnusedRows(index)
+    content:SetHeight(y + 4)
+    if FS.pinned then
+        status:SetText("|cffaaaaaaPinned:|r |cffffffff" .. Label(FS.pinned)
+            .. "|r  |cff888888(click a row to change)|r")
+    else
+        status:SetText("|cffaaaaaaFrames in parent stack:|r " .. tostring(#stack))
+    end
+end
 
 local copyWindow = CreateFrame("Frame", "FSStack335CopyWindow", UIParent)
 copyWindow:SetWidth(500)
@@ -261,7 +230,7 @@ copyWindow:SetBackdrop({
     bgFile = "Interface\\\\" .. "DialogFrame\\\\" .. "UI-DialogBox-Background",
     edgeFile = "Interface\\\\" .. "DialogFrame\\\\" .. "UI-DialogBox-Border",
     tile = true, tileSize = 32, edgeSize = 32,
-    insets = { left = 11, right = 12, top = 12, bottom = 11 }
+    insets = { left = 11, right = 12, top = 12, bottom = 11 },
 })
 copyWindow:SetMovable(true)
 copyWindow:EnableMouse(true)
@@ -269,9 +238,11 @@ copyWindow:RegisterForDrag("LeftButton")
 copyWindow:SetScript("OnDragStart", function(self) self:StartMoving() end)
 copyWindow:SetScript("OnDragStop", function(self) self:StopMovingOrSizing() end)
 copyWindow:Hide()
+
 local copyTitle = copyWindow:CreateFontString(nil, "OVERLAY", "GameFontNormal")
 copyTitle:SetPoint("TOPLEFT", copyWindow, "TOPLEFT", 18, -16)
 copyTitle:SetText("Frame information - Ctrl+A, Ctrl+C")
+
 local copyScroll = CreateFrame("ScrollFrame", "FSStack335CopyScroll", copyWindow, "UIPanelScrollFrameTemplate")
 copyScroll:SetPoint("TOPLEFT", copyWindow, "TOPLEFT", 18, -42)
 copyScroll:SetPoint("BOTTOMRIGHT", copyWindow, "BOTTOMRIGHT", -38, 45)
@@ -284,25 +255,55 @@ edit:SetHeight(240)
 edit:SetTextInsets(4, 4, 4, 4)
 edit:SetScript("OnEscapePressed", function() copyWindow:Hide() end)
 copyScroll:SetScrollChild(edit)
+
 local close = CreateFrame("Button", nil, copyWindow, "UIPanelButtonTemplate")
 close:SetWidth(70)
 close:SetHeight(22)
 close:SetPoint("BOTTOMRIGHT", copyWindow, "BOTTOMRIGHT", -16, 13)
-close:SetText("Close")
+close:SetText("关闭")
 close:SetScript("OnClick", function() copyWindow:Hide() end)
-FSStack335CopyEdit = edit
-FSStack335CopyWindow = copyWindow
+
+local copy = CreateFrame("Button", "FSStack335CopyButton", panel, "UIPanelButtonTemplate")
+copy:SetWidth(64)
+copy:SetHeight(20)
+copy:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -10, 9)
+copy:SetText("复制")
+copy:SetScript("OnClick", function()
+    edit:SetText(BuildDetails(FS.pinned or FS.target))
+    copyWindow:Show()
+    edit:SetFocus()
+    edit:HighlightText()
+end)
+
+local function MovePanelToCursor()
+    local scale = UIParent:GetEffectiveScale()
+    if not scale or scale == 0 then scale = 1 end
+    local x, y = GetCursorPosition()
+    x, y = x / scale + 18, y / scale + 18
+    local maxX = math.max(0, UIParent:GetWidth() - panel:GetWidth() - 4)
+    local maxY = math.max(0, UIParent:GetHeight() - panel:GetHeight() - 4)
+    if x > maxX then x = maxX end
+    if y > maxY then y = maxY end
+    panel:ClearAllPoints()
+    panel:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", x, y)
+end
 
 local function Enable()
     FS.enabled = true
     FS.pinned = nil
     FS.target = nil
+    FS.lastFocus = nil
+    FS.elapsed = 0
     panel:Show()
+    MovePanelToCursor()
     DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335:|r Frame Stack enabled.")
 end
+
 local function Disable()
     FS.enabled = false
     FS.pinned = nil
+    FS.target = nil
+    FS.lastFocus = nil
     panel:Hide()
     copyWindow:Hide()
     DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335:|r Frame Stack disabled.")
@@ -311,13 +312,30 @@ end
 panel:SetScript("OnUpdate", function(self, elapsed)
     if not FS.enabled then return end
     FS.elapsed = FS.elapsed + (elapsed or 0)
-    if FS.elapsed < 0.10 then return end
+    if FS.elapsed < 0.05 then return end
     FS.elapsed = 0
-    if not FS.pinned then
-        local focus = GetMouseFocus and GetMouseFocus() or nil
-        if focus and not IsOurs(focus) then FS.target = focus end
+
+    MovePanelToCursor()
+
+    if FS.pinned then
+        if FS.lastFocus ~= FS.pinned then
+            FS.lastFocus = FS.pinned
+            Render(FS.pinned)
+        end
+        return
     end
-    RenderStack()
+
+    local focus = GetMouseFocus and GetMouseFocus() or nil
+    if focus and IsOurs(focus) then focus = nil end
+    if focus then
+        FS.target = focus
+        if focus ~= FS.lastFocus then
+            FS.lastFocus = focus
+            Render(focus)
+        end
+    elseif not FS.lastFocus then
+        Render(nil)
+    end
 end)
 
 SLASH_FSSTACK3351 = "/fstack"
@@ -329,15 +347,17 @@ SlashCmdList["FSSTACK335"] = function(msg)
     elseif msg == "off" then
         Disable()
     elseif msg == "copy" then
-        FSStack335CopyButton:Click()
+        copy:Click()
     elseif msg == "lock" then
         FS.pinned = FS.target
+        FS.lastFocus = nil
     elseif msg == "unlock" then
         FS.pinned = nil
+        FS.lastFocus = nil
     else
         if FS.enabled then Disable() else Enable() end
     end
 end
 
-DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 1.6|r loaded. Type /fstack.")
--- FSStack335-2.0v
+DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.1|r loaded. Type /fstack.")
+-- FSStack335-2.1v
