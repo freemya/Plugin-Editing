@@ -2,7 +2,7 @@
 ## Title: FSStack335
 ## Notes: Lightweight Frame Stack inspector for WoW 3.3.5a
 ## Author: ChatGPT
-## Version: 2.1
+## Version: 2.2
 
 FSStack335.lua
-## FSStack335-2.1v
+## FSStack335-2.2v
