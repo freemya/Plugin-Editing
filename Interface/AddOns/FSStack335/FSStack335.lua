@@ -1,4 +1,4 @@
--- FSStack335-2.4v
+-- FSStack335-2.5v
 -- Lightweight Frame Stack inspector for WoW 3.3.5a (Build 12340).
 
 local FS = {
@@ -310,7 +310,10 @@ close:SetScript("OnClick", function() copyWindow:Hide() end)
 local copy = CreateFrame("Button", "FSStack335CopyButton", panel, "UIPanelButtonTemplate")
 copy:SetWidth(64)
 copy:SetHeight(20)
-copy:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -10, 9)
+copy:SetPoint("TOPRIGHT", panel, "TOPRIGHT", -12, -8)
+copy:SetFrameLevel(panel:GetFrameLevel() + 10)
+copy:EnableMouse(true)
+copy:RegisterForClicks("LeftButtonUp")
 copy:SetText("复制")
 copy:SetScript("OnClick", function()
     edit:SetText(BuildDetails(FS.pinned or FS.target))
@@ -381,9 +384,19 @@ panel:SetScript("OnUpdate", function(self, elapsed)
     local focus = GetMouseFocus and GetMouseFocus() or nil
     local overPanel = focus and IsOurs(focus)
 
-    -- Follow only while the pointer is outside this addon. When the pointer
-    -- enters the list or copy button, freeze the panel so controls are clickable.
-    if not overPanel then
+    -- Also test the panel's screen rectangle. GetMouseFocus can return a
+    -- child owned by another template, so ancestry alone is not sufficient.
+    local scale = UIParent:GetEffectiveScale()
+    if not scale or scale == 0 then scale = 1 end
+    local mx, my = GetCursorPosition()
+    mx, my = mx / scale, my / scale
+    local left, bottom = panel:GetLeft(), panel:GetBottom()
+    local overPanelRect = left and bottom
+        and mx >= left and mx <= left + panel:GetWidth()
+        and my >= bottom and my <= bottom + panel:GetHeight()
+
+    -- Freeze panel movement whenever the cursor is anywhere over its area.
+    if not overPanel and not overPanelRect then
         MovePanelToCursor()
     else
         return
@@ -433,5 +446,5 @@ SlashCmdList["FSSTACK335"] = function(msg)
     end
 end
 
-DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.4|r loaded. Type /fstack.")
--- FSStack335-2.4v
+DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.5|r loaded. Type /fstack.")
+-- FSStack335-2.5v
