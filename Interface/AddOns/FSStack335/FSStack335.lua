@@ -1,4 +1,4 @@
--- FSStack335-2.2v
+-- FSStack335-2.3v
 -- Lightweight Frame Stack inspector for WoW 3.3.5a (Build 12340).
 
 local FS = {
@@ -230,7 +230,10 @@ local function GetStack(focus, cursorX, cursorY)
 end
 
 local function Render(focus)
-    local scale = UIParent:GetEffectiveScale()\n    if not scale or scale == 0 then scale = 1 end\n    local cx, cy = GetCursorPosition()\n    local stack = GetStack(focus, cx / scale, cy / scale)
+    local scale = UIParent:GetEffectiveScale()
+    if not scale or scale == 0 then scale = 1 end
+    local cx, cy = GetCursorPosition()
+    local stack = GetStack(focus, cx / scale, cy / scale)
     local y, index = 0, 0
     local activeStrata
     for _, frame in ipairs(stack) do
@@ -347,7 +350,12 @@ local function Enable()
     FS.target = nil
     FS.lastFocus = nil
     FS.elapsed = 0
-    FS.frameCache = {}\n    FS.enumCursor = nil\n    FS.enumDone = false\n    FS.scanX = nil\n    FS.scanY = nil\n    panel:Show()
+    FS.frameCache = {}
+    FS.enumCursor = nil
+    FS.enumDone = false
+    FS.scanX = nil
+    FS.scanY = nil
+    panel:Show()
     MovePanelToCursor()
     DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335:|r Frame Stack enabled.")
 end
@@ -425,5 +433,5 @@ SlashCmdList["FSSTACK335"] = function(msg)
     end
 end
 
-DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.2|r loaded. Type /fstack.")
+DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.3|r loaded. Type /fstack.")
 -- FSStack335-2.2v
