@@ -1,4 +1,4 @@
--- FSStack335-1.8v
+-- FSStack335-1.9v
 -- Classic Frame Stack-style inspector for WoW 3.3.5a (30300).
 
 local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0, rows = {} }
@@ -239,34 +239,11 @@ local function RenderStack()
     return stack
 end
 
-local details = CreateFrame("Frame", "FSStack335Details", UIParent)
-details:SetWidth(440)
-details:SetHeight(180)
-details:SetPoint("TOPLEFT", panel, "BOTTOMLEFT", 0, -5)
-details:SetFrameStrata("TOOLTIP")
-details:SetBackdrop({
-    bgFile = "Interface\\\\" .. "Tooltips\\\\" .. "UI-Tooltip-Background",
-    edgeFile = "Interface\\\\" .. "Tooltips\\\\" .. "UI-Tooltip-Border",
-    tile = true, tileSize = 16, edgeSize = 12,
-    insets = { left = 3, right = 3, top = 3, bottom = 3 }
-})
-details:SetBackdropColor(0.015, 0.02, 0.035, 0.9)
-details:SetBackdropBorderColor(0.25, 0.38, 0.58, 0.95)
-details:EnableMouse(true)
-details:Hide()
-
-local detailText = details:CreateFontString(nil, "OVERLAY", "GameFontHighlightSmall")
-detailText:SetFont("Fonts\\\\" .. "FRIZQT__.TTF", 10)
-detailText:SetPoint("TOPLEFT", details, "TOPLEFT", 10, -9)
-detailText:SetWidth(418)
-detailText:SetJustifyH("LEFT")
-detailText:SetJustifyV("TOP")
-
 local copy = CreateFrame("Button", "FSStack335CopyButton", panel, "UIPanelButtonTemplate")
 copy:SetWidth(64)
 copy:SetHeight(20)
 copy:SetPoint("BOTTOMRIGHT", panel, "BOTTOMRIGHT", -8, 9)
-copy:SetText("Copy")
+copy:SetText("复制")
 copy:SetScript("OnClick", function()
     local report = BuildDetails(FS.pinned or FS.target)
     FSStack335CopyEdit:SetText(report)
@@ -321,14 +298,12 @@ local function Enable()
     FS.pinned = nil
     FS.target = nil
     panel:Show()
-    details:Show()
     DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335:|r Frame Stack enabled.")
 end
 local function Disable()
     FS.enabled = false
     FS.pinned = nil
     panel:Hide()
-    details:Hide()
     copyWindow:Hide()
     DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335:|r Frame Stack disabled.")
 end
@@ -343,7 +318,6 @@ panel:SetScript("OnUpdate", function(self, elapsed)
         if focus and not IsOurs(focus) then FS.target = focus end
     end
     RenderStack()
-    detailText:SetText(BuildDetails(FS.pinned or FS.target))
 end)
 
 SLASH_FSSTACK3351 = "/fstack"
