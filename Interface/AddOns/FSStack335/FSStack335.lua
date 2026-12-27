@@ -1,4 +1,4 @@
--- FSStack335-2.1v
+-- FSStack335-2.2v
 -- Lightweight Frame Stack inspector for WoW 3.3.5a (Build 12340).
 
 local FS = {
@@ -9,6 +9,11 @@ local FS = {
     lastFocus = nil,
     rows = {},
     rowCount = 0,
+    frameCache = {},
+    enumCursor = nil,
+    enumDone = false,
+    scanX = nil,
+    scanY = nil,
 }
 local STRATA = {
     "TOOLTIP", "FULLSCREEN_DIALOG", "DIALOG", "FULLSCREEN",
@@ -165,19 +170,55 @@ local function HideUnusedRows(count)
     FS.rowCount = count
 end
 
-local function GetStack(focus)
-    local stack, seen = {}, {}
+local function AddParentChain(stack, seen, focus)
     local frame, depth = focus, 0
-    -- Only walk the mouse-focus frame's parent chain; never enumerate every UI frame.
     while frame and depth < 40 do
-        if not seen[frame] and not IsOurs(frame) then
+        if not seen[frame] and not IsOurs(frame) and Safe(frame, "IsVisible") then
             seen[frame] = true
-            if Safe(frame, "IsVisible") then
-                stack[#stack + 1] = frame
-            end
+            stack[#stack + 1] = frame
         end
         frame = Safe(frame, "GetParent")
         depth = depth + 1
+    end
+end
+
+local function BuildFrameCache()
+    if FS.enumDone or type(EnumerateFrames) ~= "function" then
+        FS.enumDone = true
+        return
+    end
+    local count = 0
+    while count < 250 do
+        local frame = EnumerateFrames(FS.enumCursor)
+        FS.enumCursor = frame
+        if not frame then
+            FS.enumDone = true
+            break
+        end
+        if not IsOurs(frame) then
+            FS.frameCache[#FS.frameCache + 1] = frame
+        end
+        count = count + 1
+    end
+end
+
+local function GetStack(focus, cursorX, cursorY)
+    local stack, seen = {}, {}
+    -- Keep all overlapping frames, but build the global frame list gradually.
+    AddParentChain(stack, seen, focus)
+    for _, frame in ipairs(FS.frameCache) do
+        if not seen[frame] and Safe(frame, "IsVisible") then
+            local left = Safe(frame, "GetLeft")
+            local bottom = Safe(frame, "GetBottom")
+            local width = Safe(frame, "GetWidth")
+            local height = Safe(frame, "GetHeight")
+            if left and bottom and width and height and width > 0 and height > 0
+                and cursorX >= left and cursorX <= left + width
+                and cursorY >= bottom and cursorY <= bottom + height then
+                seen[frame] = true
+                stack[#stack + 1] = frame
+            end
+        end
     end
     table.sort(stack, function(a, b)
         local sa = STRATA_RANK[Safe(a, "GetFrameStrata") or "MEDIUM"] or 99
@@ -189,7 +230,7 @@ local function GetStack(focus)
 end
 
 local function Render(focus)
-    local stack = GetStack(focus)
+    local scale = UIParent:GetEffectiveScale()\n    if not scale or scale == 0 then scale = 1 end\n    local cx, cy = GetCursorPosition()\n    local stack = GetStack(focus, cx / scale, cy / scale)
     local y, index = 0, 0
     local activeStrata
     for _, frame in ipairs(stack) do
@@ -279,13 +320,25 @@ local function MovePanelToCursor()
     local scale = UIParent:GetEffectiveScale()
     if not scale or scale == 0 then scale = 1 end
     local x, y = GetCursorPosition()
-    x, y = x / scale + 18, y / scale + 18
-    local maxX = math.max(0, UIParent:GetWidth() - panel:GetWidth() - 4)
-    local maxY = math.max(0, UIParent:GetHeight() - panel:GetHeight() - 4)
-    if x > maxX then x = maxX end
-    if y > maxY then y = maxY end
+    x, y = x / scale, y / scale
+
+    -- Keep the cursor outside the panel; this also prevents the panel
+    -- from chasing the pointer while the user clicks its controls.
+    local panelX = x + 26
+    if panelX + panel:GetWidth() > UIParent:GetWidth() then
+        panelX = x - panel:GetWidth() - 26
+    end
+    local panelY = y - panel:GetHeight() * 0.35
+    if panelY < 4 then panelY = 4 end
+    if panelY + panel:GetHeight() > UIParent:GetHeight() - 4 then
+        panelY = UIParent:GetHeight() - panel:GetHeight() - 4
+    end
+    if panelX < 4 then panelX = 4 end
+    if panelX + panel:GetWidth() > UIParent:GetWidth() - 4 then
+        panelX = UIParent:GetWidth() - panel:GetWidth() - 4
+    end
     panel:ClearAllPoints()
-    panel:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", x, y)
+    panel:SetPoint("BOTTOMLEFT", UIParent, "BOTTOMLEFT", panelX, panelY)
 end
 
 local function Enable()
@@ -294,7 +347,7 @@ local function Enable()
     FS.target = nil
     FS.lastFocus = nil
     FS.elapsed = 0
-    panel:Show()
+    FS.frameCache = {}\n    FS.enumCursor = nil\n    FS.enumDone = false\n    FS.scanX = nil\n    FS.scanY = nil\n    panel:Show()
     MovePanelToCursor()
     DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335:|r Frame Stack enabled.")
 end
@@ -312,10 +365,21 @@ end
 panel:SetScript("OnUpdate", function(self, elapsed)
     if not FS.enabled then return end
     FS.elapsed = FS.elapsed + (elapsed or 0)
-    if FS.elapsed < 0.05 then return end
+    if FS.elapsed < 0.10 then return end
     FS.elapsed = 0
 
-    MovePanelToCursor()
+    BuildFrameCache()
+
+    local focus = GetMouseFocus and GetMouseFocus() or nil
+    local overPanel = focus and IsOurs(focus)
+
+    -- Follow only while the pointer is outside this addon. When the pointer
+    -- enters the list or copy button, freeze the panel so controls are clickable.
+    if not overPanel then
+        MovePanelToCursor()
+    else
+        return
+    end
 
     if FS.pinned then
         if FS.lastFocus ~= FS.pinned then
@@ -325,16 +389,18 @@ panel:SetScript("OnUpdate", function(self, elapsed)
         return
     end
 
-    local focus = GetMouseFocus and GetMouseFocus() or nil
-    if focus and IsOurs(focus) then focus = nil end
-    if focus then
-        FS.target = focus
-        if focus ~= FS.lastFocus then
-            FS.lastFocus = focus
-            Render(focus)
+    local scale = UIParent:GetEffectiveScale()
+    if not scale or scale == 0 then scale = 1 end
+    local px, py = GetCursorPosition()
+    px, py = px / scale, py / scale
+    local moved = not FS.scanX or math.abs(px - FS.scanX) > 3 or math.abs(py - FS.scanY) > 3
+    if moved or focus ~= FS.lastFocus then
+        FS.scanX, FS.scanY = px, py
+        FS.lastFocus = focus
+        if focus and not overPanel then
+            FS.target = focus
         end
-    elseif not FS.lastFocus then
-        Render(nil)
+        Render(focus or FS.target)
     end
 end)
 
@@ -359,5 +425,5 @@ SlashCmdList["FSSTACK335"] = function(msg)
     end
 end
 
-DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.1|r loaded. Type /fstack.")
--- FSStack335-2.1v
+DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 2.2|r loaded. Type /fstack.")
+-- FSStack335-2.2v
