@@ -1,8 +1,8 @@
 ## Interface: 30300
 ## Title: FSStack335
-## Notes: Cursor-following Frame Stack inspector for WoW 3.3.5a
+## Notes: Classic Frame Stack inspector for WoW 3.3.5a
 ## Author: ChatGPT
-## Version: 1.5
+## Version: 1.6
 
 FSStack335.lua
-## FSStack335-1.5v
+## FSStack335-1.6v
