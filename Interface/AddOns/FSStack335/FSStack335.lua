@@ -1,4 +1,4 @@
--- FSStack335-1.9v
+-- FSStack335-2.0v
 -- Classic Frame Stack-style inspector for WoW 3.3.5a (30300).
 
 local FS = { enabled = false, pinned = nil, target = nil, elapsed = 0, rows = {} }
@@ -340,4 +340,4 @@ SlashCmdList["FSSTACK335"] = function(msg)
 end
 
 DEFAULT_CHAT_FRAME:AddMessage("|cff66ccffFSStack335 1.6|r loaded. Type /fstack.")
--- FSStack335-1.8v
+-- FSStack335-2.0v
